@@ -22,7 +22,7 @@
   }
 
   .tech {
-    @apply font-mono text-[0.95em] text-primary;
+    @apply font-mono text-primary;
   }
 
   @media (hover: hover) {
