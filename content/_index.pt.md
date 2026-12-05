@@ -8,7 +8,7 @@ avatar = "/img/headshot.png"
 location = "Florianópolis, Santa Catarina, Brasil"
 graduation_title = "Bacharel em Engenharia Civil · UFSC"
 graduation_year = "2024"
-about_paragraphs = [ "Comecei na engenharia civil, e essa formação ainda molda como desenvolvo software: entender o processo, achar onde o tempo se perde e automatizar. O foco sempre é uma ferramenta que as pessoas usem no dia a dia, seja um algoritmo de planejamento de obras ou uma rotina de dados para uma agência reguladora.", "Minha principal stack é <span class=\"tech\">Django</span> e <span class=\"tech\">HTMX</span> para aplicações web orientadas pelo servidor, com <span class=\"tech\">Python</span> e <span class=\"tech\">Power BI</span> na parte dos dados, o que levou ao <a href=\"https://lucas-rollin.github.io/django-htmx-nav/\" target=\"_blank\" class=\"link-custom\">django-htmx-nav</a>. Agora estou ampliando este horizonte com <span class=\"tech\">Astro</span> e <span class=\"tech\">TypeScript</span> para sites estáticos orientados por dados, e <span class=\"tech\">FastAPI</span> com <span class=\"tech\">React</span> para arquitetura desaclopada."]
+about_paragraphs = [ "Comecei como engenheiro civil, e essa base ainda guia a forma como construo software: entender o processo, identificar onde se perde tempo e automatizar. O objetivo é sempre entregar uma ferramenta usada no dia a dia, seja um algoritmo de cronograma para obras ou uma plataforma em produção em uma agência reguladora.", "Escolho a arquitetura de acordo com o problema: <span class=\"tech\">Django</span> e <span class=\"tech\">HTMX</span> para plataformas internas, um pipeline em <span class=\"tech\">Python</span> alimentando um site estático em <span class=\"tech\">Astro</span> quando não há necessidade de servidor, e um frontend em <span class=\"tech\">React</span> + <span class=\"tech\">TypeScript</span> sobre uma API desacoplada quando a interface é um produto por si só. Veja <a href=\"#projects\" class=\"link-custom\">os projetos abaixo</a>."]
 [[extra.languages]]
 name = "Inglês"
 level = "C2"
@@ -82,6 +82,18 @@ description = "IAP: 8,8/10,0."
 logo = "/img/education/ufsc.png"
 
 [[extra.projects]]
+title = "Rota Energética"
+description = "Simulador interativo de transição energética para frotas pesadas no Brasil, comparando Custo Total de Propriedade (TCO) e emissões entre diesel, GNV, biometano e elétrico, com pipeline de dados em Python/Polars e visualizações em React e ECharts."
+url = "https://lucas-rollin.github.io/rota-energetica/"
+tags = [ "React", "TypeScript", "Astro", "Python", "Polars", "ECharts"]
+[[extra.projects.media]]
+type = "image"
+src = "/img/projects/rota-energetica.png"
+alt = "Interface do simulador de TCO do Rota Energética exibindo cartões de KPIs, controles deslizantes de parâmetros da frota e gráfico de composição do TCO em 5 anos."
+caption = "Simulador de TCO em 5 anos com controles interativos e cartões de KPIs"
+
+
+[[extra.projects]]
 title = "django-htmx-nav"
 description = "Uma biblioteca de navegação para Django + HTMX que permite atualizações parciais declarativas e orientadas pelo servidor, com um benchmark interativo comparando 8 abordagens arquiteturais e um guia completo sobre padrões de navegação com HTMX."
 url = "https://lucas-rollin.github.io/django-htmx-nav/"
@@ -121,16 +133,4 @@ type = "image"
 src = "/img/projects/costplan-core.png"
 alt = "Interface da aplicação Costplan Core exibindo planilhas de preços unitários e tabelas de custos de construção."
 caption = "Costplan Core, o projeto final em código aberto do CS50W"
-
-
-[[extra.projects]]
-title = "Hardplan"
-description = "Aplicação web para gerenciamento de projetos de construção com algoritmos de agendamento como o Método do Caminho Crítico (CPM) e Linha de Balanço (LOB)."
-url = "https://github.com/lucas-rollin/hardplan"
-tags = [ "Python", "Flask", "SQL", "JavaScript", "Planejamento"]
-[[extra.projects.media]]
-type = "image"
-src = "/img/projects/hardplan.jpg"
-alt = "Tela do aplicativo Hardplan na visualização de cronograma por Linha de Balanço, mostrando o planejamento de um edifício de 10 pavimentos da estrutura aos acabamentos."
-caption = "Visualização de cronograma por Linha de Balanço"
 +++

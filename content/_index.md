@@ -8,7 +8,7 @@ avatar = "/img/headshot.png"
 location = "Florianópolis, Santa Catarina, Brazil"
 graduation_title = "B.Sc. in Civil Engineering · UFSC"
 graduation_year = "2024"
-about_paragraphs = [ "I started as a civil engineer, and that background still shapes how I build software: understand the process, find where time is lost, then automate it. The goal is always a tool people use every day, whether it's a scheduling algorithm for construction or a platform running in production at a regulator.", "My core stack is <span class=\"tech\">Django</span> and <span class=\"tech\">HTMX</span> for server-driven apps, with <span class=\"tech\">Python</span> and <span class=\"tech\">Power BI</span> on the data side, which led to <a href=\"https://lucas-rollin.github.io/django-htmx-nav/\" target=\"_blank\" class=\"link-custom\">django-htmx-nav</a>. I'm now widening that range with <span class=\"tech\">Astro</span> and <span class=\"tech\">TypeScript</span> for static, data-driven sites, and <span class=\"tech\">FastAPI</span> with <span class=\"tech\">React</span> for decoupled architectures."]
+about_paragraphs = [ "I started as a civil engineer, and that background still shapes how I build software: understand the process, find where time is lost, then automate it. The goal is always a tool people use every day, whether it's a scheduling algorithm for construction or a platform running in production at a regulator.", "I choose the architecture to fit the problem: <span class=\"tech\">Django</span> and <span class=\"tech\">HTMX</span> for dependable internal platforms, a <span class=\"tech\">Python</span> pipeline feeding a static <span class=\"tech\">Astro</span> site when no server is needed, and a <span class=\"tech\">React</span> + <span class=\"tech\">TypeScript</span> frontend over a decoupled API when the interface is a product of its own. See <a href=\"#projects\" class=\"link-custom\">the projects below</a>."]
 [[extra.languages]]
 name = "English"
 level = "C2"
@@ -41,7 +41,7 @@ url = "https://lucas-rollin.github.io/"
 date = "NOV 2024 — FEB 2026"
 title = "Full-Stack Developer & Cost Estimator · Freelance"
 description = "Built Costplan, a cost estimation app for civil engineering, and delivered dashboards and automations for clients across industries."
-tags = [ "Python", "Django", "HTMX", "Alpine,js", "SQL", "Cost Estimation"]
+tags = [ "Python", "Django", "HTMX", "Alpine.js", "SQL", "Cost Estimation"]
 
 [[extra.experience]]
 url = "https://www.scgas.com.br/"
@@ -80,6 +80,18 @@ degree = "B.Sc. in Civil Engineering"
 date = "2017 — 2024"
 description = "GPA: 8.8/10.0."
 logo = "/img/education/ufsc.png"
+
+[[extra.projects]]
+title = "Rota Energética"
+description = "Interactive heavy-fleet energy transition simulator comparing diesel, CNG, biomethane, and electric Total Cost of Ownership (TCO) and emissions in Brazil, powered by a Python/Polars data pipeline and React/ECharts visualizations."
+url = "https://lucas-rollin.github.io/rota-energetica/"
+tags = [ "React", "TypeScript", "Astro", "Python", "Polars", "ECharts"]
+[[extra.projects.media]]
+type = "image"
+src = "/img/projects/rota-energetica.png"
+alt = "Rota Energética TCO simulator interface displaying summary KPI cards, interactive fleet and fuel parameter sliders, and a 5-year TCO composition breakdown chart."
+caption = "5-year TCO simulator with interactive parameter sliders and KPI cards"
+
 
 [[extra.projects]]
 title = "django-htmx-nav"
@@ -121,16 +133,4 @@ type = "image"
 src = "/img/projects/costplan-core.png"
 alt = "Costplan Core application interface showcasing unit price spreadsheets and construction cost tables."
 caption = "Costplan Core, the open-source CS50W capstone"
-
-
-[[extra.projects]]
-title = "Hardplan"
-description = "Web application for construction project scheduling with algorithms including the Critical Path Method (CPM) and Line of Balance (LOB)."
-url = "https://github.com/lucas-rollin/hardplan"
-tags = [ "Python", "Flask", "SQL", "JavaScript", "Algorithms"]
-[[extra.projects.media]]
-type = "image"
-src = "/img/projects/hardplan.jpg"
-alt = "Hardplan app interface in the Line of Balance scheduling view, illustrating a 10-story building timeline from structure to finishing."
-caption = "Line of Balance scheduling view"
 +++

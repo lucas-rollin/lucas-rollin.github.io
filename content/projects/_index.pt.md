@@ -5,6 +5,15 @@ template = "archive.html"
 name = "Lucas Rollin Ferreira"
 [[extra.items]]
 year = 2026
+title = "Rota Energética"
+description = "Simulador de transição energética na Frota Pesada"
+context = "UNINTER"
+tags = [ "Astro", "TypeScript", "React", "Python", "Polars"]
+url = "https://lucas-rollin.github.io/rota-energetica/"
+display_link = "lucas-rollin.github.io"
+
+[[extra.items]]
+year = 2026
 title = "django-htmx-nav"
 context = "Open Source"
 description = "Navegação parcial declarativa para Django e HTMX"
