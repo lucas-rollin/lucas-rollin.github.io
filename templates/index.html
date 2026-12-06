@@ -1,29 +1,30 @@
 {% extends "base.html" %}
 {% block controls_color %}text-base-100 md:text-base-content{% endblock controls_color %}
 {% block content %}
+  {% set site = load_data(path="data/generated/home." ~ lang ~ ".json") %}
   <div class="h-screen flex flex-col md:flex-row">
     <header class="relative md:fixed md:overflow-y-auto top-0 left-0 h-screen w-full md:w-(--header-width) flex flex-col justify-start tall:justify-center gap-4 md:gap-20 text-right text-base-100 p-8 lg:p-16 bg-linear-to-b from-primary to-secondary">
       <div>
         <div class="flex justify-center md:justify-end">
           <img id="avatar"
-               src="{{ get_url(path='/img/headshot.png') }}"
+               src="{{ get_url(path=site.avatar) }}"
                alt="avatar logo"
                class="w-32 bg-base-200 rounded-full mb-2">
         </div>
         <div class="text-center md:text-right">
-          <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl pb-2.5">{{ section.extra.name }}</h1>
-          <p>{{ section.extra.tagline }}</p>
+          <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl pb-2.5">{{ site.name }}</h1>
+          <p>{{ site.tagline }}</p>
         </div>
         {# Meta information #}
         <div class="text-center md:text-right text-base-100/80 text-sm pt-2 sm:pt-6 space-y-1">
-          <p class="flex items-center justify-center md:justify-end gap-1.5">{{ section.extra.location }}</p>
+          <p class="flex items-center justify-center md:justify-end gap-1.5">{{ site.location }}</p>
           <p class="flex items-center justify-center md:justify-end gap-1.5">
-            {% for lang_entry in section.extra.languages %}
+            {% for lang_entry in site.languages %}
               {{ lang_entry.name }} ({{ lang_entry.level }}){% if not loop.last %} · {% endif %}
             {% endfor %}
           </p>
           <p class="flex items-center justify-center md:justify-end gap-1.5 font-semibold">
-            {{ section.extra.graduation_title }}
+            {{ site.graduation_title }}
           </p>
         </div>
       </div>
@@ -31,7 +32,7 @@
       <div>
         <ul id="social-icons"
             class="flex justify-center align-center md:justify-end gap-4">
-          {% for social in section.extra.social %}
+          {% for social in site.social %}
             {{ <ui.social_icon platform={social.platform} url={social.url}/> }}
           {% endfor %}
         </ul>
@@ -45,9 +46,9 @@
             {{ trans(key="about", lang=lang) }}
           </h2>
           <div class="p-4">
-            {% if section.extra.about_paragraphs %}
+            {% if site.about_paragraphs %}
               <div class="space-y-4">
-                {% for paragraph in section.extra.about_paragraphs %}
+                {% for paragraph in site.about_paragraphs %}
                   <p>{{ paragraph | safe }}</p>
                 {% endfor %}
               </div>
@@ -58,9 +59,9 @@
           <h3 class="sticky top-0 z-10 backdrop-blur-sm bg-base-100/70 py-4 text-2xl font-extrabold tracking-tight md:hidden -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-16 lg:px-16">
             {{ trans(key="experience", lang=lang) }}
           </h3>
-          {% if section.extra.experience %}
+          {% if site.experience %}
             <div class="dim-siblings space-y-4 md:space-y-2">
-              {% for exp in section.extra.experience %}
+              {% for exp in site.experience %}
                 {{ <ui.experience_block
                   url={exp.url}
                   date={exp.date}
@@ -83,9 +84,9 @@
           <h3 class="sticky top-0 z-10 backdrop-blur-sm bg-base-100/70 py-4 text-2xl font-extrabold tracking-tight md:hidden -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-16 lg:px-16">
             {{ trans(key="projects", lang=lang) }}
           </h3>
-          {% if section.extra.projects %}
+          {% if site.projects %}
             <div class="dim-siblings space-y-4 md:space-y-2">
-              {% for project in section.extra.projects %}
+              {% for project in site.projects %}
                 {{ <ui.project_block
                   title={project.title}
                   description={project.description}
@@ -110,9 +111,9 @@
           <h3 class="sticky top-0 z-10 backdrop-blur-sm bg-base-100/70 py-4 text-2xl font-extrabold tracking-tight md:hidden -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-16 lg:px-16">
             {{ trans(key="education", lang=lang) }}
           </h3>
-          {% if section.extra.education %}
+          {% if site.education %}
             <div class="dim-siblings space-y-4 md:space-y-2">
-              {% for ed in section.extra.education %}
+              {% for ed in site.education %}
                 {{ <ui.education_block
                   url={ed.url}
                   date={ed.date}

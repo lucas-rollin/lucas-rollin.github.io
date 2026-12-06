@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
-  {% set cols = section.extra.columns %}
+  {% set archive = load_data(path="data/generated/" ~ section.extra.dataset ~ "." ~ lang ~ ".json") %}
+  {% set cols = archive.columns %}
   <div class="max-w-7xl mx-auto px-4 py-8">
     <div class="mb-8">
       {% set home_url = "/" %}
       {% if lang == "pt" %}
         {% set home_url = "/pt/" %}
       {% endif %}
-      {{ <ui.link_with_arrow url={home_url} text={section.extra.name} arrow_direction="left" transition="underline" target="_self" size="lg" /> }}
+      {{ <ui.link_with_arrow url={home_url} text={archive.name} arrow_direction="left" transition="underline" target="_self" size="lg" /> }}
       <h1 class="text-4xl font-bold mt-2 text-base-content">{{ section.title }}</h1>
     </div>
     <div class="overflow-x-auto rounded-box border border-base-200">
@@ -22,7 +23,7 @@
           </tr>
         </thead>
         <tbody>
-          {% for item in section.extra.items %}
+          {% for item in archive.items %}
             {% set arrow = "top_right" %}
             {% set link_target = "_blank" %}
             {% if item.internal %}
