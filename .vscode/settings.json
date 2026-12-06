@@ -1,0 +1,15 @@
+{
+  "tinymist.rootPath": "${workspaceFolder}",
+  "tinymist.fontPaths": [
+    "${workspaceFolder}/cv/fonts"
+  ],
+  "tinymist.formatterMode": "typstyle",
+  "yaml.schemas": {
+    "./schemas/career.schema.json": "data/career.yaml",
+    "./schemas/portfolio.schema.json": "data/portfolio.yaml",
+    "./cv/schemas/profile.schema.json": [
+      "cv/data/profiles/*.yaml",
+      "cv/data/profiles/applications/*.yaml"
+    ]
+  }
+}
