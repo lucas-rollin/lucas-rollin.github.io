@@ -1,83 +1,55 @@
-# Lucas Rollin Ferreira · Portfolio
+# Lucas Rollin Ferreira · Portfolio & Curriculum Vitae
 
-The personal portfolio and resume website of **Lucas Rollin Ferreira** (Full-Stack Developer, Data Analyst and Civil Engineer), accessible at [lucas-rollin.github.io](https://lucas-rollin.github.io/).
+The personal portfolio, resume website, and Typst CV pipeline of **Lucas Rollin Ferreira** (Full-Stack Developer, Data Analyst and Civil Engineer), accessible at [lucas-rollin.github.io](https://lucas-rollin.github.io/).
 
-## Contents
+## Architecture & Single Source of Truth
 
-- [Lucas Rollin Ferreira · Portfolio](#lucas-rollin-ferreira--portfolio)
-  - [Contents](#contents)
-  - [Architecture \& Technology Stack](#architecture--technology-stack)
-  - [Project Structure](#project-structure)
-  - [Development](#development)
-    - [Prerequisites](#prerequisites)
-    - [Installation](#installation)
-    - [Commands Overview](#commands-overview)
-  - [Content Updates](#content-updates)
-  - [CI/CD \& Deployment](#cicd--deployment)
-
-## Architecture & Technology Stack
-
-This project is built as an accessible and lightweight static site:
-
-- **Static Site Generator:** [Zola](https://www.getzola.org/) (v0.23+)
-  - Uses the **Tera v2** template engine with reusable `{% component %}` macros.
-  - Native bilingual / internationalization (i18n) support for English (`/`) and Portuguese (`/pt/`).
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) + [DaisyUI v5](https://daisyui.com/)
-  - Compiled using `@tailwindcss/cli`.
-  - Dark mode ("night") and light mode ("corporate") theme switching with local storage persistence and system preference detection.
-- **Interactivity:** [Alpine.js v3](https://alpinejs.dev/)
-  - Modular component architecture (`navbar.js`, `modal.js`, `theme.js`).
-  - Bundled and minified into a single bundle using [esbuild](https://esbuild.github.io/).
-- **Quality & Linting:**
-  - [Biome](https://biomejs.dev/) for JavaScript formatting.
-  - [djlint](https://www.djlint.com/) for HTML and Tera template linting.
-  - [mdformat](https://github.com/hukkin/mdformat) for Markdown file formatting.
-- **CI/CD:** [GitHub Actions](https://github.com/features/actions) deploying directly to [GitHub Pages](https://pages.github.com/).
+- **Canonical Data (`data/`):**
+  - `data/career.yaml`: Single bilingual master dataset (`en`, `pt-BR`) for experience, projects, education, certificates, skills, and public contact links.
+  - `data/portfolio.yaml`: Portfolio-only presentation metadata (about paragraphs, image galleries, institution logos, archive ordering) keyed by the same canonical IDs.
+  - `scripts/validate.py` validates bilingual parity, schema rules, static image assets, and ID cross-references across `career.yaml`, `portfolio.yaml`, and all CV profiles.
+  - `scripts/build_portfolio_data.py` compiles `data/generated/*.json` (gitignored) consumed by Zola templates via `load_data()`.
+- **Curriculum Vitae (`cv/`):**
+  - Built with [Typst](https://typst.app/) (`0.15.1`), pinned `LiberationSans` fonts, and role profiles under `cv/data/profiles/` (`general`, `swe`, `civil`, `data`).
+  - Public PDFs (`static/pdf/resume.pdf` and `static/pdf/curriculo.pdf`) are generated automatically from `cv/data/profiles/general.yaml` during build/deploy and are gitignored.
+  - Tailored application profiles under `cv/data/profiles/applications/*.yaml` are gitignored so job applications stay local/private.
+- **Static Site (`content/`, `templates/`, `static/`):**
+  - [Zola](https://www.getzola.org/) (`>= 0.23.6`) with Tera v2 templates, [Tailwind CSS v4](https://tailwindcss.com/) + [DaisyUI v5](https://daisyui.com/), and [Alpine.js v3](https://alpinejs.dev/) bundled via [esbuild](https://esbuild.github.io/).
 
 ## Project Structure
 
 ```text
 .
 ├── .github/workflows/
-│   ├── ci.yml                    # Automated code quality checks & build validation
-│   └── deploy.yml                # Automated build and GitHub Pages deployment
-├── content/                      # Content and data files (TOML frontmatter)
-│   ├── _index.md                 # homepage (about, experience, projects)
-│   ├── certificates/             # certificates pages dataset
-│   ├── projects/                 # projects pages dataset
-├── static/                       # Static assets
-│   ├── css/input.css             # Tailwind and DaisyUI entry CSS
-│   ├── js/                       # Alpine.js component modules
-│   │   ├── entry.js              # Bundler entrypoint (initializes Alpine)
-│   │   ├── modal.js              # Project media gallery & video modal logic
-│   │   ├── navbar.js             # Scroll-spy & active section indicator
-│   │   └── theme.js              # Theme switcher logic
-│   ├── img/                      # Project screenshots, logos, and SVGs
-│   └── pdf/                      # Resumes, diplomas, and documents
+│   ├── ci.yml                    # Validation, CV 1-page/text checks, linters & Zola check
+│   └── deploy.yml                # Automated GitHub Pages build & deploy (on portfolio/general changes)
+├── .vscode/                      # Tinymist font/root config & YAML schema bindings
+├── content/                      # Zola routes & long-form Markdown articles
+├── cv/                           # Typst CV template, fonts, profiles & justfile
+├── data/
+│   ├── career.yaml               # Canonical bilingual career pool
+│   ├── portfolio.yaml            # Portfolio media, layout & archive config
+│   └── generated/                # Build-time JSON datasets for Zola (gitignored)
+├── schemas/                      # JSON schemas for career.yaml & portfolio.yaml
+├── scripts/
+│   ├── validate.py               # Unified data + profile + asset validator
+│   └── build_portfolio_data.py   # Zola JSON generator
+├── static/                       # CSS, JS, images, and PDFs (resume/curriculo generated)
 ├── templates/                    # Tera v2 HTML templates
-│   ├── base.html                 # Main layout shell, SEO, metadata, and theme toggle
-│   ├── index.html                # Single-page portfolio layout
-│   ├── archive.html              # Responsive projects/certificates table view
-│   ├── article.html              # Markdown-first template for long-form articles
-│   ├── components.html           # Reusable UI components (project blocks, cards, badges)
-│   └── partials/                 # Modal dialogue and navigation partials
-├── biome.json                    # Biome linter and formatter configuration
-├── package.json                  # Node scripts and dependencies
-├── pyproject.toml                # uv and djlint configuration
-└── zola.toml                     # Zola site configuration, navigation, and i18n dictionaries
+├── package.json                  # Node/npm build & check scripts
+├── pyproject.toml                # uv Python dependencies & djlint config
+└── zola.toml                     # Zola configuration & i18n dictionaries
 ```
 
-Content pages have a `.pt.md` Portuguese version counterpart.
-
 ## Development
-
-> **Note:** This is a personal portfolio repository. Setup and build instructions are documented primarily for local environment setup and maintenance reference.
 
 ### Prerequisites
 
 - [Zola](https://www.getzola.org/documentation/getting-started/installation/) (`>= 0.23.6`)
+- [Typst CLI](https://typst.app/) (`0.15.1`)
+- [just](https://just.systems/) (`>= 1.59`) & `poppler-utils` (`pdftotext`, for CV checks)
 - [Node.js](https://nodejs.org/) (`>= 22`) & `npm`
-- [uv](https://docs.astral.sh/uv/) (optional, for running `djlint` and `mdformat`)
+- [uv](https://docs.astral.sh/uv/)
 
 ### Installation
 
@@ -92,23 +64,13 @@ uv sync
 
 | Task | Command |
 | :--- | :--- |
+| **Validate Data & Profiles** | `uv run python scripts/validate.py` |
+| **Build Public Portfolio PDFs** | `npm run build:pdf` |
+| **Build & Verify All CVs** | `just -f cv/justfile text-check` |
 | **Start Dev Server** | `npm run watch` |
 | **Production Build** | `npm run build:site` |
-| **Lint & Format JS** | `npx @biomejs/biome check --write .` |
-| **Lint Templates** | `uv run djlint --reformat .` |
-| **Format Markdown** | `uv run mdformat content/` |
-| **Run CI Checks** | `npm run check` |
+| **Run All CI Checks** | `npm run check` |
 
-## Content Updates
+### Tailored Application Profiles
 
-- **Adding a Feature Project:** Add a new `[[extra.projects]]` entry to both `content/_index.md` (EN) and `content/_index.pt.md` (PT). Attach media assets with `[[extra.projects.media]]` (supports images and videos).
-- **Adding Experience:** Add a `[[extra.experience]]` block in both homepage content files.
-- **Adding Project or Certificate:** Add a `[[extra.item]]` entry in `content/certificates.md` or `content/projects.md` and related portuguese files.
-- **Translations:** Add or update translation strings in `zola.toml` under `[languages.en.translations]` and `[languages.pt.translations]`.
-
-## CI/CD & Deployment
-
-The repository uses two automated GitHub Actions workflows:
-
-1. **[CI Checks (`ci.yml`)](.github/workflows/ci.yml):** Runs on every pull request and push (through deploy) to validate formatting, template syntax, markdown compliance, and successful site compilation.
-2. **[Deployment (`deploy.yml`)](.github/workflows/deploy.yml):** Triggers automatically on pushes to `main`, building the site and deploying `./public` to GitHub Pages.
+Place company-specific vacancy profiles under `cv/data/profiles/applications/<company>.yaml` (gitignored) and compile with `just -f cv/justfile apply <company> en`.

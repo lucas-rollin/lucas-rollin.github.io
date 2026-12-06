@@ -1,13 +1,22 @@
 {% extends "base.html" %}
 {% block content %}
-  {% set cols = section.extra.columns %}
+  {% set archive = load_data(path="data/generated/" ~ section.extra.dataset ~ "." ~ lang ~ ".json") %}
+  {% if section.extra.dataset == "projects" %}
+    {% set col_title = trans(key="project", lang=lang) %}
+    {% set col_context = trans(key="made_at", lang=lang) %}
+    {% set col_tags = trans(key="built_with", lang=lang) %}
+  {% else %}
+    {% set col_title = trans(key="certificate", lang=lang) %}
+    {% set col_context = trans(key="institution", lang=lang) %}
+    {% set col_tags = trans(key="competences", lang=lang) %}
+  {% endif %}
   <div class="max-w-7xl mx-auto px-4 py-8">
     <div class="mb-8">
       {% set home_url = "/" %}
       {% if lang == "pt" %}
         {% set home_url = "/pt/" %}
       {% endif %}
-      {{ <ui.link_with_arrow url={home_url} text={section.extra.name} arrow_direction="left" transition="underline" target="_self" size="lg" /> }}
+      {{ <ui.link_with_arrow url={home_url} text={archive.name} arrow_direction="left" transition="underline" target="_self" size="lg" /> }}
       <h1 class="text-4xl font-bold mt-2 text-base-content">{{ section.title }}</h1>
     </div>
     <div class="overflow-x-auto rounded-box border border-base-200">
@@ -15,14 +24,14 @@
         <thead class="text-base-content/80 backdrop-blur-sm lg:text-lg">
           <tr>
             <th class="w-16">{{ trans(key="year", lang=lang) }}</th>
-            <th>{{ cols.title }}</th>
-            <th class="hidden md:table-cell">{{ cols.context }}</th>
-            <th class="hidden lg:table-cell">{{ cols.tags }}</th>
+            <th>{{ col_title }}</th>
+            <th class="hidden md:table-cell">{{ col_context }}</th>
+            <th class="hidden lg:table-cell">{{ col_tags }}</th>
             <th class="hidden sm:table-cell">Link</th>
           </tr>
         </thead>
         <tbody>
-          {% for item in section.extra.items %}
+          {% for item in archive.items %}
             {% set arrow = "top_right" %}
             {% set link_target = "_blank" %}
             {% if item.internal %}

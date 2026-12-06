@@ -1,6 +1,31 @@
-output.css
-public/
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node / Frontend Build
 node_modules/
+output.css
 data.min.js
+
+# Zola Build & Generated Data
+public/
+data/generated/
+
+# Typst CV Build & Caches
+cv/dist/*
+!cv/dist/.gitkeep
+cv/.typst/
+cv/typst-cache/
+static/pdf/resume.pdf
+static/pdf/curriculo.pdf
+
+# Private Vacancy Profiles
+cv/data/profiles/applications/*.yaml
+!cv/data/profiles/applications/.gitkeep
+
+# Temporary, Editor & OS Files
 *.tmp
 *.tmp.*
+.DS_Store
+Thumbs.db

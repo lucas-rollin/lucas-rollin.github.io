@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portfolio Presentation Data",
+  "description": "Schema for data/portfolio.yaml",
+  "type": "object",
+  "required": ["avatar", "graduation_id", "about_paragraphs", "experience", "projects", "education", "certificates"],
+  "additionalProperties": false,
+  "$defs": {
+    "localized": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "required": ["en", "pt-BR"],
+          "additionalProperties": false,
+          "properties": {
+            "en": { "type": "string", "minLength": 1 },
+            "pt-BR": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "strictBilingual": {
+      "type": "object",
+      "required": ["en", "pt-BR"],
+      "additionalProperties": false,
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "pt-BR": { "type": "string", "minLength": 1 }
+      }
+    },
+    "localizedTags": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        {
+          "type": "object",
+          "required": ["en", "pt-BR"],
+          "additionalProperties": false,
+          "properties": {
+            "en": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "pt-BR": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "avatar": { "type": "string", "pattern": "^/" },
+    "graduation_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "about_paragraphs": {
+      "type": "object",
+      "required": ["en", "pt-BR"],
+      "additionalProperties": false,
+      "properties": {
+        "en": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "pt-BR": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "tags"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title": { "$ref": "#/$defs/localized" },
+          "description": { "$ref": "#/$defs/strictBilingual" },
+          "tags": { "$ref": "#/$defs/localizedTags" }
+        }
+      }
+    },
+    "projects": {
+      "type": "object",
+      "required": ["featured", "archive"],
+      "additionalProperties": false,
+      "properties": {
+        "featured": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "description", "media"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "title": { "$ref": "#/$defs/localized" },
+              "url": { "type": "string", "minLength": 1 },
+              "description": { "$ref": "#/$defs/strictBilingual" },
+              "tags": { "$ref": "#/$defs/localizedTags" },
+              "media": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["type", "src", "alt", "caption"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": { "enum": ["image", "video"] },
+                    "src": { "type": "string", "pattern": "^/" },
+                    "alt": { "$ref": "#/$defs/strictBilingual" },
+                    "caption": { "$ref": "#/$defs/strictBilingual" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "archive": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "description"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "title": { "$ref": "#/$defs/localized" },
+              "description": { "$ref": "#/$defs/strictBilingual" },
+              "tags": { "$ref": "#/$defs/localizedTags" },
+              "url": {
+                "oneOf": [
+                  { "type": "string" },
+                  {
+                    "type": "object",
+                    "required": ["en", "pt-BR"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "en": { "type": "string" },
+                      "pt-BR": { "type": "string" }
+                    }
+                  }
+                ]
+              },
+              "display_link": { "$ref": "#/$defs/localized" },
+              "internal": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "object",
+      "required": ["featured"],
+      "additionalProperties": false,
+      "properties": {
+        "featured": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "logo"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "date": { "$ref": "#/$defs/localized" },
+              "degree": { "$ref": "#/$defs/localized" },
+              "description": { "$ref": "#/$defs/strictBilingual" },
+              "logo": { "type": "string", "pattern": "^/" }
+            }
+          }
+        }
+      }
+    },
+    "certificates": {
+      "type": "object",
+      "required": ["archive"],
+      "additionalProperties": false,
+      "properties": {
+        "archive": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "tags"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "year": { "type": "integer", "minimum": 1990 },
+              "context": { "$ref": "#/$defs/localized" },
+              "title": { "$ref": "#/$defs/localized" },
+              "tags": { "$ref": "#/$defs/localizedTags" },
+              "display_link": { "$ref": "#/$defs/localized" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

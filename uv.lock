@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.14"
 
 [[package]]
@@ -145,6 +145,7 @@ dependencies = [
     { name = "djlint" },
     { name = "mdformat" },
     { name = "mdformat-zola" },
+    { name = "pyyaml" },
 ]
 
 [package.metadata]
@@ -152,6 +153,7 @@ requires-dist = [
     { name = "djlint", specifier = ">=1.46.2" },
     { name = "mdformat", specifier = ">=1.0.0" },
     { name = "mdformat-zola", specifier = ">=1.0.0" },
+    { name = "pyyaml", specifier = ">=6.0.2" },
 ]
 
 [[package]]

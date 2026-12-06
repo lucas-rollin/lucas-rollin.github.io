@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CV: Validate Data & Build All PDFs",
+      "type": "shell",
+      "command": "just -f cv/justfile text-check",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CV: Validate Data Only",
+      "type": "shell",
+      "command": "just -f cv/justfile validate",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "CV: Watch Profile (Preview)",
+      "type": "shell",
+      "command": "just -f cv/justfile watch ${input:track} ${input:lang}",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Site: Full CI Check",
+      "type": "shell",
+      "command": "npm run check",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "track",
+      "type": "pickString",
+      "description": "Profile to preview",
+      "options": ["general", "swe", "civil", "data"],
+      "default": "general"
+    },
+    {
+      "id": "lang",
+      "type": "pickString",
+      "description": "Language",
+      "options": ["en", "pt-BR"],
+      "default": "en"
+    }
+  ]
+}

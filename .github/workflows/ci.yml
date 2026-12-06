@@ -3,9 +3,33 @@ name: CI
 on:
   pull_request:
   workflow_call:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "data/**"
+      - "cv/data/profiles/general.yaml"
+      - "cv/src/**"
+      - "cv/fonts/**"
+      - "cv/justfile"
+      - "content/**"
+      - "templates/**"
+      - "static/**"
+      - "scripts/**"
+      - "zola.toml"
+      - "package.json"
+      - "package-lock.json"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/ci.yml"
+      - ".github/workflows/deploy.yml"
 
 permissions:
   contents: read
+
+env:
+  TYPST_VERSION: "0.15.1"
+  JUST_VERSION: "1.59.0"
 
 jobs:
   lint-js:
@@ -19,7 +43,7 @@ jobs:
       - run: npm ci
       - run: npx biome ci .
 
-  lint-templates-and-content:
+  validate-lint-and-cv:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -27,6 +51,16 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --locked
+      - name: Install pinned Typst, just, and poppler-utils
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils curl ca-certificates
+          curl -fsSL "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz" \
+            | tar -xJ --strip-components=1 -C /usr/local/bin "typst-x86_64-unknown-linux-musl/typst"
+          curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh \
+            | bash -s -- --tag "${JUST_VERSION}" --to /usr/local/bin
+      - run: uv run python scripts/validate.py
+      - run: just -f cv/justfile text-check
       - run: uv run djlint --check --lint .
       - run: uv run mdformat --check content/
 
@@ -39,6 +73,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Install pinned Typst and just
+        run: |
+          curl -fsSL "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz" \
+            | tar -xJ --strip-components=1 -C /usr/local/bin "typst-x86_64-unknown-linux-musl/typst"
+          curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh \
+            | bash -s -- --tag "${JUST_VERSION}" --to /usr/local/bin
       - uses: taiki-e/install-action@v2
         with:
           tool: zola@0.23.6

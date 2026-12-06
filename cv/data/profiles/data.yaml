@@ -1,0 +1,41 @@
+langs: [en, pt-BR]
+
+summary:
+  en: >
+    Data-oriented engineer and full-stack developer (UFSC) experienced in regulatory
+    indicator reporting, geospatial and statistical analysis, tabular data processing,
+    and workflow automation. Builds analytical dashboards, structured SQL/data pipelines,
+    and interactive simulators in Python, Polars, Power BI, and TypeScript.
+  pt-BR: >
+    Engenheiro com atuação orientada a dados e desenvolvedor full-stack (UFSC), com
+    experiência em indicadores regulatórios, análises geoespaciais e estatísticas,
+    processamento tabular e automação de processos. Desenvolve painéis analíticos,
+    estruturas de dados/SQL e simuladores interativos com Python, Polars, Power BI e TypeScript.
+
+experience:
+  select:
+    - id: aresc
+      bullets: [aresc-automation, aresc-bi]
+    - id: scgas
+      bullets: [scgas-bi, scgas-gis]
+    - id: freelance-dev
+      bullets: [freelance-bi-auto, freelance-sql]
+
+projects:
+  select:
+    - rota-energetica
+    - gas-tariff-dashboard
+    - budgetpy
+
+education:
+  select:
+    - uninter-ads
+    - ufsc-civil
+    - harvard-cs50
+
+skills:
+  select:
+    - data-bi
+    - backend-scripting
+    - frontend-web
+    - languages
