@@ -4,6 +4,23 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "data/**"
+      - "cv/data/profiles/general.yaml"
+      - "cv/src/**"
+      - "cv/fonts/**"
+      - "cv/justfile"
+      - "content/**"
+      - "templates/**"
+      - "static/**"
+      - "scripts/**"
+      - "zola.toml"
+      - "package.json"
+      - "package-lock.json"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/ci.yml"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
@@ -14,6 +31,10 @@ permissions:
 concurrency:
   group: "pages"
   cancel-in-progress: false
+
+env:
+  TYPST_VERSION: "0.15.1"
+  JUST_VERSION: "1.59.0"
 
 jobs:
   ci:
@@ -35,12 +56,27 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install Python dependencies
+        run: uv sync --locked
+
+      - name: Install pinned Typst and just
+        run: |
+          curl -fsSL "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz" \
+            | tar -xJ --strip-components=1 -C /usr/local/bin "typst-x86_64-unknown-linux-musl/typst"
+          curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh \
+            | bash -s -- --tag "${JUST_VERSION}" --to /usr/local/bin
+
       - name: Setup Zola
         uses: taiki-e/install-action@v2
         with:
           tool: zola@0.23.6
 
-      - name: Build Website (Tailwind + Zola)
+      - name: Build Website (Data + Public PDFs + Tailwind + Zola)
         run: npm run build:site
 
       - name: Upload Pages artifact
