@@ -7,7 +7,6 @@ basics:
     en: Florianópolis, Santa Catarina, Brazil
     pt-BR: Florianópolis, Santa Catarina, Brasil
   phone: "+55 (61) 99619-5500"
-  whatsapp: https://wa.me/5561996195500
   email: lucasrollinferreira@gmail.com
   languages:
     - id: english
@@ -55,9 +54,6 @@ summary:
 experience:
   - id: aresc
     dates: [2024-12, present]
-    period:
-      en: Dec/2024 – Present
-      pt-BR: Dez/2024 – Atual
     role:
       en: Civil Engineer
       pt-BR: Engenheiro Civil
@@ -66,62 +62,54 @@ experience:
       pt-BR: ARESC – Agência de Regulação de Serviços Públicos de SC
     short_company: ARESC
     url: https://www.aresc.sc.gov.br/
-    tags: [swe, civil, data]
+    tracks: [swe, civil, data]
     highlights:
       - id: aresc-regsys
-        tags: [swe]
+        tracks: [swe]
         text:
           en: Lead the Ombudsman module of a modular Django, HTMX, Alpine.js, and Tailwind CSS web application, including its public submission interface.
           pt-BR: Lidero o módulo de Ouvidoria de uma aplicação web modular em Django, HTMX, Alpine.js e Tailwind CSS, incluindo sua interface pública de registro.
       - id: aresc-automation
-        tags: [swe, civil, data]
+        tracks: [swe, civil, data]
         text:
           en: Automated data and operational routines with Python and Google Apps Script, cutting operational time by 40%.
           pt-BR: Automatizei rotinas de dados e processos operacionais com Python e Google Apps Script, reduzindo o tempo operacional em 40%.
       - id: aresc-bi
-        tags: [civil, data]
+        tracks: [civil, data]
         text:
           en: Build regulatory indicator dashboards in Power BI and Google Sheets.
           pt-BR: Construção de painéis de indicadores regulatórios no Power BI e Google Sheets.
 
   - id: freelance-dev
     dates: [2024-11, 2026-02]
-    period:
-      en: Nov/2024 – Feb/2026
-      pt-BR: Nov/2024 – Fev/2026
     role:
       en: Full-Stack Developer & Cost Estimator (Freelancer)
       pt-BR: Desenvolvedor Full-Stack e Orçamentista (Freelancer)
     company:
       en: Self-employed
       pt-BR: Autônomo
-    short_company:
-      en: Freelance
-      pt-BR: Freelance
+    short_company: Freelance
     url: https://lucas-rollin.github.io/
-    tags: [swe, civil]
+    tracks: [swe, civil]
     highlights:
       - id: freelance-webapp
-        tags: [swe, civil]
+        tracks: [swe, civil]
         text:
           en: Developed a Web App for construction project cost estimation using Django, HTMX and Alpine.js.
           pt-BR: Desenvolvi aplicação web para orçamento de obras usando Django, HTMX e Alpine.js.
       - id: freelance-sql
-        tags: [swe, civil, data]
+        tracks: [swe, civil, data]
         text:
           en: Designed a SQL database to structure cost inputs and compositions.
           pt-BR: Modelei banco de dados SQL para estruturar insumos e composições de custos.
       - id: freelance-bi-auto
-        tags: [data, swe]
+        tracks: [data, swe]
         text:
           en: Delivered Power BI dashboards and workflow automations for clients across industries.
           pt-BR: Entreguei painéis em Power BI e automações de fluxos operacionais para clientes de diversos segmentos.
 
   - id: scgas
     dates: [2023-09, 2024-07]
-    period:
-      en: Sep/2023 – Jul/2024
-      pt-BR: Set/2023 – Jul/2024
     role:
       en: Planning & Market Intelligence Intern
       pt-BR: Estagiário de Planejamento e Inteligência de Mercado
@@ -130,29 +118,26 @@ experience:
       pt-BR: SCGÁS
     short_company: SCGÁS
     url: https://www.scgas.com.br/
-    tags: [civil, data]
+    tracks: [civil, data]
     highlights:
       - id: scgas-bi
-        tags: [civil, data]
+        tracks: [civil, data]
         text:
           en: Created Power BI dashboards to analyze the pipeline project portfolio.
           pt-BR: Criei painéis no Power BI para analisar o portfólio de projetos de redes de gás.
       - id: scgas-bpmn
-        tags: [civil]
+        tracks: [civil]
         text:
           en: Mapped and optimized project management processes using BPMN (Bizagi).
           pt-BR: Mapeei e otimizei processos de gestão de projetos com BPMN (Bizagi).
       - id: scgas-gis
-        tags: [civil, data]
+        tracks: [civil, data]
         text:
           en: Conducted geospatial and statistical studies with QGIS and Power BI, identifying potential customers.
           pt-BR: Conduzi estudos geoespaciais e estatísticos com QGIS e Power BI para identificar potenciais clientes.
 
   - id: dcampos
     dates: [2022-04, 2023-07]
-    period:
-      en: Apr/2022 – Jul/2023
-      pt-BR: Abr/2022 – Jul/2023
     role:
       en: Planning & Civil Engineering Intern
       pt-BR: Estagiário de Planejamento e Engenharia Civil
@@ -161,20 +146,20 @@ experience:
       pt-BR: D'Campos Construtora
     short_company: D'Campos Construtora
     url: https://www.dacampos.com.br/
-    tags: [civil]
+    tracks: [civil]
     highlights:
       - id: dcampos-obras
-        tags: [civil]
+        tracks: [civil]
         text:
           en: Monitored 4 vertical construction projects (~12,000 m²), tracking schedule, quality, and quantities.
           pt-BR: Acompanhei 4 obras verticais (~12.000 m²), controlando cronograma, qualidade e quantitativos.
       - id: dcampos-planejamento
-        tags: [civil]
+        tracks: [civil]
         text:
           en: Developed physical schedules in MS Project and quantity controls using the Sienge ERP system.
           pt-BR: Elaborei cronogramas físico-financeiros no MS Project e controles de quantitativos no ERP Sienge.
       - id: dcampos-qualidade
-        tags: [civil]
+        tracks: [civil]
         text:
           en: Created service manuals and verification checklists (FVS) to standardize quality.
           pt-BR: Elaborei manuais de serviço e fichas de verificação de serviços (FVS) para padronizar a qualidade.
@@ -184,8 +169,8 @@ projects:
     year: 2026
     context: UNINTER
     name: Rota Energética
-    stack: React, TypeScript, Astro, Python, Polars, ECharts
-    tags: [swe, data, civil]
+    stack: [React, TypeScript, Astro, Python, Polars, ECharts]
+    tracks: [swe, data, civil]
     links:
       - label:
           en: GitHub
@@ -203,8 +188,8 @@ projects:
     year: 2026
     context: Open Source
     name: django-htmx-nav
-    stack: Python, Django, HTMX, Alpine.js
-    tags: [swe]
+    stack: [Python, Django, HTMX, Alpine.js]
+    tracks: [swe]
     links:
       - label:
           en: GitHub
@@ -222,8 +207,8 @@ projects:
     year: 2026
     context: Open Source
     name: docs-site
-    stack: Python, JavaScript
-    tags: [swe]
+    stack: [Python, JavaScript]
+    tracks: [swe]
     links:
       - label:
           en: GitHub
@@ -237,8 +222,8 @@ projects:
     year: 2026
     context: UNINTER
     name: HTMX Invaders
-    stack: Python, pygame-ce, WebAssembly
-    tags: [swe]
+    stack: [Python, pygame-ce, WebAssembly]
+    tracks: [swe]
     links:
       - label:
           en: GitHub
@@ -254,8 +239,8 @@ projects:
     name:
       en: Gas Tariff Regulatory Dashboard
       pt-BR: Painel Regulatório de Tarifas de Gás
-    stack: Power BI, DAX, Power Query
-    tags: [data, civil]
+    stack: [Power BI, DAX, Power Query]
+    tracks: [data, civil]
     links:
       - label:
           en: Live Dashboard
@@ -269,8 +254,8 @@ projects:
     year: 2025
     context: Freelance
     name: Costplan
-    stack: Python, Django, HTMX, Alpine.js, SQL
-    tags: [swe, civil]
+    stack: [Python, Django, HTMX, Alpine.js, SQL]
+    tracks: [swe, civil]
     links:
       - label:
           en: GitHub (Core)
@@ -286,8 +271,8 @@ projects:
     name:
       en: MMO Theorycrafting Sheets
       pt-BR: Planilhas de Theorycrafting para MMOs
-    stack: Google Sheets
-    tags: [data]
+    stack: [Google Sheets]
+    tracks: [data]
     links:
       - label:
           en: Details
@@ -301,8 +286,8 @@ projects:
     year: 2024
     context: Harvard CS50 Web
     name: Costplan Core
-    stack: Python, Django, JavaScript, SQL
-    tags: [swe, civil]
+    stack: [Python, Django, JavaScript, SQL]
+    tracks: [swe, civil]
     links:
       - label:
           en: GitHub
@@ -316,8 +301,8 @@ projects:
     year: 2024
     context: Harvard CS50 SQL
     name: Hardplan ERP
-    stack: SQL
-    tags: [data, civil]
+    stack: [SQL]
+    tracks: [data, civil]
     links:
       - label:
           en: GitHub
@@ -331,8 +316,8 @@ projects:
     year: 2024
     context: Harvard CS50P
     name: Budgetpy
-    stack: Python
-    tags: [civil, data]
+    stack: [Python]
+    tracks: [civil, data]
     links:
       - label:
           en: GitHub
@@ -346,8 +331,8 @@ projects:
     year: 2024
     context: Harvard CS50x
     name: Hardplan
-    stack: Python, Flask, SQL, JavaScript
-    tags: [civil, swe]
+    stack: [Python, Flask, SQL, JavaScript]
+    tracks: [civil, swe]
     links:
       - label:
           en: GitHub
@@ -360,10 +345,9 @@ projects:
 education:
   - id: uninter-ads
     dates: [2025, 2028]
-    period: 2025 – 2028
     degree:
-      en: Technologist in Systems Analysis and Development
-      pt-BR: Tecnologia em Análise e Desenvolvimento de Sistemas
+      en: Systems Analysis and Development
+      pt-BR: Análise e Desenvolvimento de Sistemas
     institution: UNINTER
     institution_full:
       en: UNINTER International University Center
@@ -375,7 +359,6 @@ education:
 
   - id: ufsc-civil
     dates: [2017, 2024]
-    period: 2017 – 2024
     degree:
       en: B.Sc. in Civil Engineering
       pt-BR: Bacharelado em Engenharia Civil
@@ -391,7 +374,6 @@ education:
 
   - id: harvard-cs50
     dates: [2024, 2024]
-    period: "2024"
     degree:
       en: Harvard CS50
       pt-BR: Harvard CS50
@@ -427,7 +409,6 @@ education:
 
   - id: planning-certs
     dates: [2023, 2023]
-    period: "2023"
     degree:
       en: Planning Certifications
       pt-BR: Certificações em Planejamento
@@ -450,7 +431,7 @@ education:
 
 skills:
   - id: frontend-web
-    tags: [swe]
+    tracks: [swe]
     category:
       en: Frontend & Web
       pt-BR: Frontend e Web
@@ -459,7 +440,7 @@ skills:
       pt-BR: React, TypeScript, JavaScript, HTML/CSS, Tailwind CSS, Astro, HTMX, Alpine.js.
 
   - id: backend-scripting
-    tags: [swe, data]
+    tracks: [swe, data]
     category:
       en: Backend & Automation
       pt-BR: Backend e Automação
@@ -468,7 +449,7 @@ skills:
       pt-BR: Python (Django/FastAPI), Node.js, SQL, Google Apps Script, Git, GitHub Actions.
 
   - id: data-bi
-    tags: [swe, civil, data]
+    tracks: [swe, civil, data]
     category:
       en: Data & BI
       pt-BR: Dados e BI
@@ -477,7 +458,7 @@ skills:
       pt-BR: Power BI (DAX, Power Query), Excel Avançado, Pandas, Polars, ECharts.
 
   - id: eng-planning
-    tags: [civil]
+    tracks: [civil]
     category:
       en: Engineering & Planning
       pt-BR: Engenharia e Planejamento
@@ -486,7 +467,7 @@ skills:
       pt-BR: MS Project, Sienge ERP, Bizagi (BPMN), QGIS, AutoCAD.
 
   - id: languages
-    tags: [swe, civil, data]
+    tracks: [swe, civil, data]
     category:
       en: Languages
       pt-BR: Idiomas

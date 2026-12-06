@@ -44,21 +44,21 @@ def check_localized(val: Any, ctx: str, errors: list[str], strict_bilingual: boo
         errors.append(f"{ctx}: must be a non-empty string or bilingual mapping")
 
 
-def check_localized_tags(val: Any, ctx: str, errors: list[str]) -> None:
-    """Validate either a flat tag list or a {en, pt-BR} mapping of tag lists."""
+def check_localized_list(val: Any, ctx: str, errors: list[str]) -> None:
+    """Validate either a flat list of strings or a {en, pt-BR} mapping of string lists."""
     if isinstance(val, list):
-        if not all(isinstance(t, str) and t.strip() for t in val):
-            errors.append(f"{ctx}: all tags must be non-empty strings")
+        if not val or not all(isinstance(t, str) and t.strip() for t in val):
+            errors.append(f"{ctx}: must be a non-empty list of non-empty strings")
     elif isinstance(val, dict):
         unknown = set(val.keys()) - set(SUPPORTED_LANGS)
         if unknown:
             errors.append(f"{ctx}: unexpected language keys {sorted(unknown)}")
         for lang in SUPPORTED_LANGS:
-            tags = val.get(lang)
-            if not isinstance(tags, list) or not all(isinstance(t, str) and t.strip() for t in tags):
-                errors.append(f"{ctx}.{lang}: must be a list of non-empty strings")
+            items = val.get(lang)
+            if not isinstance(items, list) or not items or not all(isinstance(t, str) and t.strip() for t in items):
+                errors.append(f"{ctx}.{lang}: must be a non-empty list of non-empty strings")
     else:
-        errors.append(f"{ctx}: expected tag list or bilingual mapping of tag lists")
+        errors.append(f"{ctx}: expected list or bilingual mapping of lists")
 
 
 def check_links(links: Any, ctx: str, errors: list[str], require_id: bool = False) -> None:
@@ -107,7 +107,7 @@ def collect_unique_ids(entries: list[dict[str, Any]], section: str, errors: list
 
 
 def validate_career(career: Any, errors: list[str]) -> tuple[dict[str, dict[str, Any]], set[str]]:
-    """Validate master data/career.yaml and return section ID indexes and all defined tags."""
+    """Validate master data/career.yaml and return section ID indexes and all defined tracks."""
     if not isinstance(career, dict):
         errors.append("career.yaml: root must be a mapping")
         return {}, set()
@@ -121,9 +121,8 @@ def validate_career(career: Any, errors: list[str]) -> tuple[dict[str, dict[str,
         for field in ("name", "phone", "email"):
             if not isinstance(basics.get(field), str) or not basics[field].strip():
                 errors.append(f"career.yaml basics.{field}: must be a non-empty string")
-        whatsapp = basics.get("whatsapp")
-        if not isinstance(whatsapp, str) or not re.match(r"^https?://", whatsapp):
-            errors.append("career.yaml basics.whatsapp: must be an http(s) URL")
+        if isinstance(basics.get("phone"), str) and not re.sub(r"\D", "", basics["phone"]):
+            errors.append("career.yaml basics.phone: must contain digits for WhatsApp URL")
         check_localized(basics.get("location"), "career.yaml basics.location", errors)
         if "tagline" in basics:
             check_localized(basics["tagline"], "career.yaml basics.tagline", errors)
@@ -136,7 +135,7 @@ def validate_career(career: Any, errors: list[str]) -> tuple[dict[str, dict[str,
     if isinstance(summary, dict):
         check_localized(summary.get("default"), "career.yaml summary.default", errors)
 
-    all_tags: set[str] = set()
+    all_tracks: set[str] = set()
     indexes: dict[str, dict[str, Any]] = {"certs": {}}
 
     exp_list = career.get("experience", [])
@@ -144,13 +143,14 @@ def validate_career(career: Any, errors: list[str]) -> tuple[dict[str, dict[str,
         indexes["experience"] = collect_unique_ids(exp_list, "experience", errors)
         for job in exp_list:
             jid = job.get("id", "?")
-            all_tags.update(job.get("tags", []))
-            for field in ("period", "role", "company"):
+            all_tracks.update(job.get("tracks", []))
+            for field in ("role", "company"):
                 check_localized(job.get(field), f"career.yaml experience.{jid}.{field}", errors, strict_bilingual=False)
-            if "dates" in job:
-                dates = job["dates"]
-                if not isinstance(dates, list) or len(dates) != 2 or not all(DATE_RE.match(str(d)) for d in dates):
-                    errors.append(f"career.yaml experience.{jid}.dates: expected [start, end] matching YYYY[-MM] or 'present'")
+            if "short_company" in job:
+                check_localized(job["short_company"], f"career.yaml experience.{jid}.short_company", errors, strict_bilingual=False)
+            dates = job.get("dates")
+            if not isinstance(dates, list) or len(dates) != 2 or not all(DATE_RE.match(str(d)) for d in dates):
+                errors.append(f"career.yaml experience.{jid}.dates: expected [start, end] matching YYYY[-MM] or 'present'")
             if "url" in job and (not isinstance(job["url"], str) or not re.match(r"^https?://", job["url"])):
                 errors.append(f"career.yaml experience.{jid}.url: must be an http(s) URL")
             highlights = job.get("highlights", [])
@@ -160,7 +160,7 @@ def validate_career(career: Any, errors: list[str]) -> tuple[dict[str, dict[str,
                 collect_unique_ids(highlights, f"experience.{jid}.highlights", errors)
                 for b in highlights:
                     bid = b.get("id", "?")
-                    all_tags.update(b.get("tags", []))
+                    all_tracks.update(b.get("tracks", []))
                     check_localized(b.get("text"), f"career.yaml experience.{jid}.highlights.{bid}.text", errors)
 
     proj_list = career.get("projects", [])
@@ -168,10 +168,13 @@ def validate_career(career: Any, errors: list[str]) -> tuple[dict[str, dict[str,
         indexes["projects"] = collect_unique_ids(proj_list, "projects", errors)
         for proj in proj_list:
             pid = proj.get("id", "?")
-            all_tags.update(proj.get("tags", []))
+            all_tracks.update(proj.get("tracks", []))
             check_localized(proj.get("name"), f"career.yaml projects.{pid}.name", errors, strict_bilingual=False)
             if "stack" in proj:
-                check_localized(proj["stack"], f"career.yaml projects.{pid}.stack", errors, strict_bilingual=False)
+                if isinstance(proj["stack"], list):
+                    check_localized_list(proj["stack"], f"career.yaml projects.{pid}.stack", errors)
+                else:
+                    check_localized(proj["stack"], f"career.yaml projects.{pid}.stack", errors, strict_bilingual=False)
             if "context" in proj:
                 check_localized(proj["context"], f"career.yaml projects.{pid}.context", errors, strict_bilingual=False)
             check_localized(proj.get("description"), f"career.yaml projects.{pid}.description", errors)
@@ -183,7 +186,9 @@ def validate_career(career: Any, errors: list[str]) -> tuple[dict[str, dict[str,
         indexes["education"] = collect_unique_ids(edu_list, "education", errors)
         for edu in edu_list:
             eid = edu.get("id", "?")
-            check_localized(edu.get("period"), f"career.yaml education.{eid}.period", errors, strict_bilingual=False)
+            dates = edu.get("dates")
+            if not isinstance(dates, list) or len(dates) != 2 or not all(DATE_RE.match(str(d)) for d in dates):
+                errors.append(f"career.yaml education.{eid}.dates: expected [start, end] matching YYYY[-MM] or 'present'")
             check_localized(edu.get("degree"), f"career.yaml education.{eid}.degree", errors, strict_bilingual=False)
             if "institution_full" in edu:
                 check_localized(edu["institution_full"], f"career.yaml education.{eid}.institution_full", errors, strict_bilingual=False)
@@ -210,7 +215,7 @@ def validate_career(career: Any, errors: list[str]) -> tuple[dict[str, dict[str,
         indexes["skills"] = collect_unique_ids(skills_list, "skills", errors)
         for skill in skills_list:
             sid = skill.get("id", "?")
-            all_tags.update(skill.get("tags", []))
+            all_tracks.update(skill.get("tracks", []))
             check_localized(skill.get("category"), f"career.yaml skills.{sid}.category", errors)
             check_localized(skill.get("items"), f"career.yaml skills.{sid}.items", errors, strict_bilingual=False)
             if "links" in skill:
@@ -222,16 +227,16 @@ def validate_career(career: Any, errors: list[str]) -> tuple[dict[str, dict[str,
                             errors.append(f"career.yaml certs: duplicate cert id '{cid}'")
                         indexes["certs"][cid] = link
 
-    return indexes, all_tags
+    return indexes, all_tracks
 
 
 def validate_profile(
     path: Path,
     indexes: dict[str, dict[str, Any]],
-    all_tags: set[str],
+    all_tracks: set[str],
     errors: list[str],
 ) -> None:
-    """Validate a single CV profile YAML against master career IDs, tags, and languages."""
+    """Validate a single CV profile YAML against master career IDs, tracks, and languages."""
     rel = path.relative_to(ROOT)
     prof = load_yaml(path)
     if not isinstance(prof, dict):
@@ -256,10 +261,10 @@ def validate_profile(
                 if not isinstance(summary.get(lang), str) or not summary[lang].strip():
                     errors.append(f"{rel}.summary.{lang}: missing translation required by langs={langs}")
 
-    for tag_key in ("include_tags", "exclude_tags"):
-        for tag in prof.get(tag_key, []):
-            if tag not in all_tags:
-                errors.append(f"{rel}.{tag_key}: unknown tag '{tag}' (not present in career.yaml)")
+    for track_key in ("include_tracks", "exclude_tracks"):
+        for tr in prof.get(track_key, []):
+            if tr not in all_tracks:
+                errors.append(f"{rel}.{track_key}: unknown track '{tr}' (not present in career.yaml)")
 
     legacy_order = prof.get("order", {})
     if isinstance(legacy_order, dict):
@@ -321,21 +326,33 @@ def validate_portfolio(portfolio: Any, indexes: dict[str, dict[str, Any]], error
 
     for item in portfolio.get("experience", []):
         eid = item.get("id")
-        if eid not in indexes.get("experience", {}):
+        canon = indexes.get("experience", {}).get(eid)
+        if canon is None:
             errors.append(f"portfolio.yaml experience: unknown id '{eid}'")
-        elif not indexes["experience"][eid].get("url"):
-            errors.append(f"portfolio.yaml experience[{eid}]: career.yaml entry missing 'url'")
-        check_localized(item.get("title"), f"portfolio.yaml experience[{eid}].title", errors, strict_bilingual=False)
+        else:
+            if not canon.get("url"):
+                errors.append(f"portfolio.yaml experience[{eid}]: career.yaml entry missing 'url'")
+            if "title" not in item and not canon.get("short_company"):
+                errors.append(f"portfolio.yaml experience[{eid}]: missing 'title' and career.yaml lacks 'short_company'")
+        if "title" in item:
+            check_localized(item["title"], f"portfolio.yaml experience[{eid}].title", errors, strict_bilingual=False)
         check_localized(item.get("description"), f"portfolio.yaml experience[{eid}].description", errors)
-        check_localized_tags(item.get("tags"), f"portfolio.yaml experience[{eid}].tags", errors)
+        check_localized_list(item.get("tags"), f"portfolio.yaml experience[{eid}].tags", errors)
 
     projs = portfolio.get("projects", {})
     for item in projs.get("featured", []):
         pid = item.get("id")
-        if pid not in indexes.get("projects", {}):
+        canon = indexes.get("projects", {}).get(pid)
+        if canon is None:
             errors.append(f"portfolio.yaml projects.featured: unknown id '{pid}'")
+        else:
+            if "url" not in item and not canon.get("links"):
+                errors.append(f"portfolio.yaml projects.featured[{pid}]: missing 'url' and career.yaml lacks 'links'")
+            if "tags" not in item and not canon.get("stack"):
+                errors.append(f"portfolio.yaml projects.featured[{pid}]: missing 'tags' and career.yaml lacks 'stack'")
         check_localized(item.get("description"), f"portfolio.yaml projects.featured[{pid}].description", errors)
-        check_localized_tags(item.get("tags"), f"portfolio.yaml projects.featured[{pid}].tags", errors)
+        if "tags" in item:
+            check_localized_list(item["tags"], f"portfolio.yaml projects.featured[{pid}].tags", errors)
         for midx, m in enumerate(item.get("media", [])):
             check_static_asset(m.get("src"), f"portfolio.yaml projects.featured[{pid}].media[{midx}].src", errors)
             check_localized(m.get("alt"), f"portfolio.yaml projects.featured[{pid}].media[{midx}].alt", errors)
@@ -343,36 +360,45 @@ def validate_portfolio(portfolio: Any, indexes: dict[str, dict[str, Any]], error
 
     for item in projs.get("archive", []):
         pid = item.get("id")
-        if pid not in indexes.get("projects", {}):
+        canon = indexes.get("projects", {}).get(pid)
+        if canon is None:
             errors.append(f"portfolio.yaml projects.archive: unknown id '{pid}'")
+        else:
+            if "tags" not in item and not canon.get("stack"):
+                errors.append(f"portfolio.yaml projects.archive[{pid}]: missing 'tags' and career.yaml lacks 'stack'")
         check_localized(item.get("description"), f"portfolio.yaml projects.archive[{pid}].description", errors)
-        check_localized_tags(item.get("tags"), f"portfolio.yaml projects.archive[{pid}].tags", errors)
+        if "tags" in item:
+            check_localized_list(item["tags"], f"portfolio.yaml projects.archive[{pid}].tags", errors)
 
     for item in portfolio.get("education", {}).get("featured", []):
         eid = item.get("id")
-        if eid not in indexes.get("education", {}):
+        canon = indexes.get("education", {}).get(eid)
+        if canon is None:
             errors.append(f"portfolio.yaml education.featured: unknown id '{eid}'")
+        elif "description" not in item and not canon.get("note"):
+            errors.append(f"portfolio.yaml education.featured[{eid}]: missing 'description' and career.yaml lacks 'note'")
         check_static_asset(item.get("logo"), f"portfolio.yaml education.featured[{eid}].logo", errors)
-        check_localized(item.get("description"), f"portfolio.yaml education.featured[{eid}].description", errors)
+        if "description" in item:
+            check_localized(item["description"], f"portfolio.yaml education.featured[{eid}].description", errors)
 
     for item in portfolio.get("certificates", {}).get("archive", []):
         cid = item.get("id")
         if cid not in indexes.get("certs", {}):
             errors.append(f"portfolio.yaml certificates.archive: unknown cert id '{cid}'")
-        check_localized_tags(item.get("tags"), f"portfolio.yaml certificates.archive[{cid}].tags", errors)
+        check_localized_list(item.get("tags"), f"portfolio.yaml certificates.archive[{cid}].tags", errors)
 
 
 def main() -> int:
     errors: list[str] = []
     career = load_yaml(CAREER_PATH)
-    indexes, all_tags = validate_career(career, errors)
+    indexes, all_tracks = validate_career(career, errors)
 
     profile_files = sorted(PROFILES_DIR.glob("*.yaml")) + sorted((PROFILES_DIR / "applications").glob("*.yaml"))
     if not profile_files:
         errors.append("No profile YAML files found under cv/data/profiles/")
 
     for pfile in profile_files:
-        validate_profile(pfile, indexes, all_tags, errors)
+        validate_profile(pfile, indexes, all_tracks, errors)
 
     portfolio = load_yaml(PORTFOLIO_PATH)
     validate_portfolio(portfolio, indexes, errors)

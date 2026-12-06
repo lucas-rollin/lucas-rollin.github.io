@@ -1,7 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
   {% set archive = load_data(path="data/generated/" ~ section.extra.dataset ~ "." ~ lang ~ ".json") %}
-  {% set cols = archive.columns %}
+  {% if section.extra.dataset == "projects" %}
+    {% set col_title = trans(key="project", lang=lang) %}
+    {% set col_context = trans(key="made_at", lang=lang) %}
+    {% set col_tags = trans(key="built_with", lang=lang) %}
+  {% else %}
+    {% set col_title = trans(key="certificate", lang=lang) %}
+    {% set col_context = trans(key="institution", lang=lang) %}
+    {% set col_tags = trans(key="competences", lang=lang) %}
+  {% endif %}
   <div class="max-w-7xl mx-auto px-4 py-8">
     <div class="mb-8">
       {% set home_url = "/" %}
@@ -16,9 +24,9 @@
         <thead class="text-base-content/80 backdrop-blur-sm lg:text-lg">
           <tr>
             <th class="w-16">{{ trans(key="year", lang=lang) }}</th>
-            <th>{{ cols.title }}</th>
-            <th class="hidden md:table-cell">{{ cols.context }}</th>
-            <th class="hidden lg:table-cell">{{ cols.tags }}</th>
+            <th>{{ col_title }}</th>
+            <th class="hidden md:table-cell">{{ col_context }}</th>
+            <th class="hidden lg:table-cell">{{ col_tags }}</th>
             <th class="hidden sm:table-cell">Link</th>
           </tr>
         </thead>

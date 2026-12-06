@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
+import re
+from pathlib import Path, PurePosixPath
 from typing import Any
+from urllib.parse import urlparse
 
 import yaml
 
@@ -60,8 +62,17 @@ def to_site_url(url: str) -> str:
     return url
 
 
+def derive_display_link(url: str) -> str:
+    """Derive a concise display label from an external URL or static asset path."""
+    if not url:
+        return ""
+    if url.startswith("/"):
+        return PurePosixPath(url).name
+    return urlparse(url).netloc
+
+
 def format_date_range(dates: list[Any], lang: str) -> str:
-    """Format [YYYY-MM, YYYY-MM|present] into uppercase portfolio date range."""
+    """Format [start, end] into uppercase portfolio date range."""
     def fmt_token(tok: Any) -> str:
         s = str(tok)
         if s == "present":
@@ -72,6 +83,21 @@ def format_date_range(dates: list[Any], lang: str) -> str:
         return s
 
     return f"{fmt_token(dates[0])} — {fmt_token(dates[1])}"
+
+
+def format_note_description(note: str) -> str:
+    """Format a compact CV note (e.g. 'GPA 8.8/10.0') into portfolio punctuation ('GPA: 8.8/10.0.')."""
+    head, _, tail = note.partition(" ")
+    formatted = f"{head}: {tail}" if tail else note
+    return formatted if formatted.endswith(".") else f"{formatted}."
+
+
+def resolve_project_stack(canon: dict[str, Any], lang: str) -> list[str]:
+    """Return canonical project stack as a list of strings."""
+    stack = resolve(canon.get("stack", []), lang)
+    if isinstance(stack, list):
+        return stack
+    return [part.strip() for part in str(stack).split(",") if part.strip()]
 
 
 def build_cert_index(career: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -105,22 +131,24 @@ def build_home(career: dict[str, Any], portfolio: dict[str, Any], lang: str) -> 
     grad = edu_by_id[portfolio["graduation_id"]]
     graduation_title = f"{resolve(grad['degree'], lang)} · {resolve(grad['institution'], lang)}"
 
+    whatsapp_url = f"https://wa.me/{re.sub(r'\D', '', basics['phone'])}"
     social = []
     for link in basics["links"]:
         if link["id"] in ("github", "linkedin"):
             url = link["url"].rstrip("/") if link["id"] == "linkedin" else link["url"]
             social.append({"platform": link["id"], "url": url})
-    social.append({"platform": "whatsapp", "url": basics["whatsapp"]})
+    social.append({"platform": "whatsapp", "url": whatsapp_url})
     social.append({"platform": "email", "url": f"mailto:{basics['email']}"})
 
     experiences = []
     for entry in portfolio["experience"]:
         canon = exp_by_id[entry["id"]]
+        default_title = f"{resolve(canon['role'], lang)} · {resolve(canon['short_company'], lang)}"
         experiences.append(
             {
                 "url": canon["url"],
                 "date": format_date_range(canon["dates"], lang),
-                "title": resolve(entry["title"], lang),
+                "title": resolve(entry["title"], lang) if "title" in entry else default_title,
                 "description": resolve(entry["description"], lang),
                 "tags": resolve(entry["tags"], lang),
             }
@@ -138,12 +166,13 @@ def build_home(career: dict[str, Any], portfolio: dict[str, Any], lang: str) -> 
             }
             for m in entry["media"]
         ]
+        default_url = canon.get("links", [{}])[-1].get("url", "")
         featured_projects.append(
             {
                 "title": resolve(entry.get("title", canon["name"]), lang),
                 "description": resolve(entry["description"], lang),
-                "url": entry["url"],
-                "tags": resolve(entry["tags"], lang),
+                "url": entry.get("url", default_url),
+                "tags": resolve(entry["tags"], lang) if "tags" in entry else resolve_project_stack(canon, lang),
                 "media": media,
             }
         )
@@ -151,13 +180,17 @@ def build_home(career: dict[str, Any], portfolio: dict[str, Any], lang: str) -> 
     featured_education = []
     for entry in portfolio["education"]["featured"]:
         canon = edu_by_id[entry["id"]]
+        if "description" in entry:
+            description = resolve(entry["description"], lang)
+        else:
+            description = format_note_description(resolve(canon["note"], lang))
         featured_education.append(
             {
                 "url": canon["url"],
-                "date": resolve(entry["date"], lang),
+                "date": resolve(entry["date"], lang) if "date" in entry else format_date_range(canon["dates"], lang),
                 "institution": resolve(canon.get("institution_full", canon["institution"]), lang),
                 "degree": resolve(entry.get("degree", canon["degree"]), lang),
-                "description": resolve(entry["description"], lang),
+                "description": description,
                 "logo": entry["logo"],
             }
         )
@@ -186,15 +219,17 @@ def build_projects_archive(career: dict[str, Any], portfolio: dict[str, Any], la
     items = []
     for entry in portfolio["projects"]["archive"]:
         canon = proj_by_id[entry["id"]]
-        raw_url = resolve(entry["url"], lang) if "url" in entry else canon.get("links", [{}])[0].get("url", "")
+        default_url = canon.get("links", [{}])[-1].get("url", "")
+        raw_url = resolve(entry["url"], lang) if "url" in entry else default_url
+        display_link = resolve(entry["display_link"], lang) if "display_link" in entry else derive_display_link(raw_url)
         item: dict[str, Any] = {
             "year": canon["year"],
             "title": resolve(entry.get("title", canon["name"]), lang),
             "description": resolve(entry["description"], lang),
             "context": resolve(canon["context"], lang),
-            "tags": resolve(entry["tags"], lang),
+            "tags": resolve(entry["tags"], lang) if "tags" in entry else resolve_project_stack(canon, lang),
             "url": raw_url,
-            "display_link": resolve(entry.get("display_link", ""), lang),
+            "display_link": display_link,
         }
         if entry.get("internal"):
             item["internal"] = True
@@ -202,7 +237,6 @@ def build_projects_archive(career: dict[str, Any], portfolio: dict[str, Any], la
 
     return {
         "name": career["basics"]["name"],
-        "columns": portfolio["projects"]["archive_columns"][lang],
         "items": items,
     }
 
@@ -213,7 +247,8 @@ def build_certificates_archive(career: dict[str, Any], portfolio: dict[str, Any]
     items = []
     for entry in portfolio["certificates"]["archive"]:
         canon = cert_by_id[entry["id"]]
-        url = to_site_url(canon["url"]) + entry.get("url_suffix", "")
+        url = to_site_url(canon["url"])
+        display_link = resolve(entry["display_link"], lang) if "display_link" in entry else derive_display_link(url)
         items.append(
             {
                 "year": entry.get("year", canon["year"]),
@@ -221,13 +256,12 @@ def build_certificates_archive(career: dict[str, Any], portfolio: dict[str, Any]
                 "context": resolve(entry.get("context", canon.get("context")), lang),
                 "tags": resolve(entry["tags"], lang),
                 "url": url,
-                "display_link": resolve(entry["display_link"], lang),
+                "display_link": display_link,
             }
         )
 
     return {
         "name": career["basics"]["name"],
-        "columns": portfolio["certificates"]["archive_columns"][lang],
         "items": items,
     }
 

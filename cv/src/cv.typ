@@ -39,6 +39,50 @@
   }
 }
 
+#let months-short = (
+  en: (
+    "01": "Jan", "02": "Feb", "03": "Mar", "04": "Apr",
+    "05": "May", "06": "Jun", "07": "Jul", "08": "Aug",
+    "09": "Sep", "10": "Oct", "11": "Nov", "12": "Dec",
+  ),
+  pt-BR: (
+    "01": "Jan", "02": "Fev", "03": "Mar", "04": "Abr",
+    "05": "Mai", "06": "Jun", "07": "Jul", "08": "Ago",
+    "09": "Set", "10": "Out", "11": "Nov", "12": "Dez",
+  ),
+)
+
+#let format-date-token(tok) = {
+  let s = str(tok)
+  if s == "present" {
+    if lang == "pt-BR" { "Atual" } else { "Present" }
+  } else if "-" in s {
+    let parts = s.split("-")
+    months-short.at(lang).at(parts.at(1)) + "/" + parts.at(0)
+  } else {
+    s
+  }
+}
+
+#let format-period(dates) = {
+  let start = format-date-token(dates.at(0))
+  let end = format-date-token(dates.at(1))
+  if start == end {
+    start
+  } else {
+    start + " – " + end
+  }
+}
+
+#let format-stack(val) = {
+  let resolved = t(val)
+  if type(resolved) == array {
+    resolved.join(", ")
+  } else {
+    resolved
+  }
+}
+
 // Finds an entry by ID and fails loudly on broken profile references
 #let find-by-id(entries, id, kind) = {
   let found = entries.find(item => item.id == id)
@@ -49,15 +93,15 @@
   found
 }
 
-// Checks tag inclusion/exclusion rules from the active profile
-#let matches-tags(tags) = {
-  let inc = profile.at("include_tags", default: ())
-  let exc = profile.at("exclude_tags", default: ())
-  let has-excluded = exc.any(tag => tag in tags)
+// Checks track inclusion/exclusion rules from the active profile
+#let matches-tracks(tracks) = {
+  let inc = profile.at("include_tracks", default: ())
+  let exc = profile.at("exclude_tracks", default: ())
+  let has-excluded = exc.any(tr => tr in tracks)
   let has-included = if inc.len() == 0 {
     true
   } else {
-    inc.any(tag => tag in tags)
+    inc.any(tr => tr in tracks)
   }
   has-included and not has-excluded
 }
@@ -95,7 +139,7 @@
     let excluded = if cfg != none { cfg.at("exclude", default: ()) } else { () }
     let order-ids = if cfg != none and "order" in cfg { cfg.order } else { legacy-order }
     let filtered = order-entries(entries, order-ids).filter(
-      item => item.id not in excluded and matches-tags(item.at("tags", default: ())),
+      item => item.id not in excluded and matches-tracks(item.at("tracks", default: ())),
     )
     let sliced = if max-items != none and filtered.len() > max-items {
       filtered.slice(0, max-items)
@@ -134,9 +178,10 @@
 // --- 1. Header ---
 #text(size: 16pt, weight: "bold")[#data.basics.name] \
 #{
+  let whatsapp-url = "https://wa.me/" + data.basics.phone.replace(regex("[^0-9]"), "")
   let contact-parts = (
     t(data.basics.location),
-    link(data.basics.whatsapp)[#data.basics.phone (WhatsApp)],
+    link(whatsapp-url)[#data.basics.phone (WhatsApp)],
     link("mailto:" + data.basics.email)[#data.basics.email],
   )
   contact-parts.join(" | ")
@@ -183,7 +228,7 @@
     } else {
       let exc-bullets = ov.at("exclude_bullets", default: ())
       let valid-bullets = job.highlights.filter(
-        b => b.id not in exc-bullets and matches-tags(b.tags),
+        b => b.id not in exc-bullets and matches-tracks(b.tracks),
       )
       if role-max != none and valid-bullets.len() > role-max {
         valid-bullets.slice(0, role-max)
@@ -195,7 +240,7 @@
     if shown-bullets.len() > 0 {
       block(above: 0pt, below: 12pt, breakable: false)[
         #block(above: 0pt, below: 6pt)[
-          *#t(role-label)* | #t(job.company) #h(1fr) #text(fill: rgb("#475569"))[_#t(job.period)_]
+          *#t(role-label)* | #t(job.company) #h(1fr) #text(fill: rgb("#475569"))[_#format-period(job.dates)_]
         ]
         #for bullet in shown-bullets [
           - #t(bullet.text)
@@ -239,7 +284,7 @@
       header-parts.push(links)
     }
     if stack != "" {
-      header-parts.push(text(fill: rgb("#475569"))[#t(stack)])
+      header-parts.push(text(fill: rgb("#475569"))[#format-stack(stack)])
     }
     block(above: 0pt, below: 12pt, breakable: false)[
       #block(above: 0pt, below: 6pt)[#header-parts.join(" | ")]
@@ -257,11 +302,11 @@
     let ov = entry.overrides
     let note = ov.at("note", default: edu.at("note", default: none))
     if "certs" in edu [
-      - *#t(edu.degree)* – #edu.certs.map(c => link(c.url)[#t(c.label)]).join(", ") | _#t(edu.period)_
+      - *#t(edu.degree)* – #edu.certs.map(c => link(c.url)[#t(c.label)]).join(", ") | _#format-period(edu.dates)_
     ] else if note != none [
-      - *#t(edu.degree)* – #t(edu.institution) | _#t(edu.period)_ | #t(note)
+      - *#t(edu.degree)* – #t(edu.institution) | _#format-period(edu.dates)_ | #t(note)
     ] else [
-      - *#t(edu.degree)* – #t(edu.institution) | _#t(edu.period)_
+      - *#t(edu.degree)* – #t(edu.institution) | _#format-period(edu.dates)_
     ]
   }
 }

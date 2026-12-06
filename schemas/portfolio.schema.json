@@ -45,16 +45,6 @@
           }
         }
       ]
-    },
-    "archiveColumns": {
-      "type": "object",
-      "required": ["title", "context", "tags"],
-      "additionalProperties": false,
-      "properties": {
-        "title": { "type": "string", "minLength": 1 },
-        "context": { "type": "string", "minLength": 1 },
-        "tags": { "type": "string", "minLength": 1 }
-      }
     }
   },
   "properties": {
@@ -73,7 +63,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "title", "description", "tags"],
+        "required": ["id", "description", "tags"],
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
@@ -85,14 +75,14 @@
     },
     "projects": {
       "type": "object",
-      "required": ["featured", "archive_columns", "archive"],
+      "required": ["featured", "archive"],
       "additionalProperties": false,
       "properties": {
         "featured": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "url", "description", "tags", "media"],
+            "required": ["id", "description", "media"],
             "additionalProperties": false,
             "properties": {
               "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
@@ -117,20 +107,11 @@
             }
           }
         },
-        "archive_columns": {
-          "type": "object",
-          "required": ["en", "pt-BR"],
-          "additionalProperties": false,
-          "properties": {
-            "en": { "$ref": "#/$defs/archiveColumns" },
-            "pt-BR": { "$ref": "#/$defs/archiveColumns" }
-          }
-        },
         "archive": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "description", "tags"],
+            "required": ["id", "description"],
             "additionalProperties": false,
             "properties": {
               "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
@@ -167,7 +148,7 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "date", "description", "logo"],
+            "required": ["id", "logo"],
             "additionalProperties": false,
             "properties": {
               "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
@@ -182,23 +163,14 @@
     },
     "certificates": {
       "type": "object",
-      "required": ["archive_columns", "archive"],
+      "required": ["archive"],
       "additionalProperties": false,
       "properties": {
-        "archive_columns": {
-          "type": "object",
-          "required": ["en", "pt-BR"],
-          "additionalProperties": false,
-          "properties": {
-            "en": { "$ref": "#/$defs/archiveColumns" },
-            "pt-BR": { "$ref": "#/$defs/archiveColumns" }
-          }
-        },
         "archive": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "tags", "display_link"],
+            "required": ["id", "tags"],
             "additionalProperties": false,
             "properties": {
               "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
@@ -206,7 +178,6 @@
               "context": { "$ref": "#/$defs/localized" },
               "title": { "$ref": "#/$defs/localized" },
               "tags": { "$ref": "#/$defs/localizedTags" },
-              "url_suffix": { "type": "string" },
               "display_link": { "$ref": "#/$defs/localized" }
             }
           }

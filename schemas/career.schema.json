@@ -29,6 +29,16 @@
         "pt-BR": { "type": "string", "minLength": 1 }
       }
     },
+    "stackList": {
+      "oneOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        { "$ref": "#/$defs/localized" }
+      ]
+    },
     "link": {
       "type": "object",
       "required": ["label", "url"],
@@ -49,14 +59,13 @@
   "properties": {
     "basics": {
       "type": "object",
-      "required": ["name", "location", "phone", "whatsapp", "email", "links"],
+      "required": ["name", "location", "phone", "email", "links"],
       "additionalProperties": false,
       "properties": {
         "name": { "type": "string", "minLength": 1 },
         "tagline": { "$ref": "#/$defs/strictBilingual" },
         "location": { "$ref": "#/$defs/strictBilingual" },
         "phone": { "type": "string", "minLength": 1 },
-        "whatsapp": { "type": "string", "format": "uri", "pattern": "^https?://" },
         "email": { "type": "string", "format": "email" },
         "languages": {
           "type": "array",
@@ -95,7 +104,7 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "period", "role", "company", "tags", "highlights"],
+        "required": ["id", "dates", "role", "company", "tracks", "highlights"],
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
@@ -105,12 +114,11 @@
             "maxItems": 2,
             "items": { "$ref": "#/$defs/dateToken" }
           },
-          "period": { "$ref": "#/$defs/localized" },
           "role": { "$ref": "#/$defs/localized" },
           "company": { "$ref": "#/$defs/localized" },
           "short_company": { "$ref": "#/$defs/localized" },
           "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
-          "tags": {
+          "tracks": {
             "type": "array",
             "items": { "type": "string", "minLength": 1 }
           },
@@ -119,11 +127,11 @@
             "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["id", "tags", "text"],
+              "required": ["id", "tracks", "text"],
               "additionalProperties": false,
               "properties": {
                 "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-                "tags": {
+                "tracks": {
                   "type": "array",
                   "items": { "type": "string", "minLength": 1 }
                 },
@@ -138,15 +146,15 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "tags", "description"],
+        "required": ["id", "name", "tracks", "description"],
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "year": { "type": "integer", "minimum": 1990 },
           "context": { "$ref": "#/$defs/localized" },
           "name": { "$ref": "#/$defs/localized" },
-          "stack": { "$ref": "#/$defs/localized" },
-          "tags": {
+          "stack": { "$ref": "#/$defs/stackList" },
+          "tracks": {
             "type": "array",
             "items": { "type": "string", "minLength": 1 }
           },
@@ -162,7 +170,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "period", "degree"],
+        "required": ["id", "dates", "degree"],
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
@@ -177,7 +185,6 @@
               ]
             }
           },
-          "period": { "$ref": "#/$defs/localized" },
           "degree": { "$ref": "#/$defs/localized" },
           "institution": { "type": ["string", "null"] },
           "institution_full": { "$ref": "#/$defs/localized" },
@@ -195,11 +202,11 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "tags", "category", "items"],
+        "required": ["id", "tracks", "category", "items"],
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "tags": {
+          "tracks": {
             "type": "array",
             "items": { "type": "string", "minLength": 1 }
           },
