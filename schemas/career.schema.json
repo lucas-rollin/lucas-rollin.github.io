@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Master Bilingual Career Data",
+  "description": "Schema for data/career.yaml",
+  "type": "object",
+  "required": ["basics", "summary", "experience", "projects", "education", "skills"],
+  "additionalProperties": false,
+  "$defs": {
+    "localized": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "required": ["en", "pt-BR"],
+          "additionalProperties": false,
+          "properties": {
+            "en": { "type": "string", "minLength": 1 },
+            "pt-BR": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "strictBilingual": {
+      "type": "object",
+      "required": ["en", "pt-BR"],
+      "additionalProperties": false,
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "pt-BR": { "type": "string", "minLength": 1 }
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": ["label", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "year": { "type": "integer", "minimum": 1990 },
+        "context": { "$ref": "#/$defs/localized" },
+        "label": { "$ref": "#/$defs/localized" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" }
+      }
+    },
+    "dateToken": {
+      "type": "string",
+      "pattern": "^(present|\\d{4}(-\\d{2})?)$"
+    }
+  },
+  "properties": {
+    "basics": {
+      "type": "object",
+      "required": ["name", "location", "phone", "whatsapp", "email", "links"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "tagline": { "$ref": "#/$defs/strictBilingual" },
+        "location": { "$ref": "#/$defs/strictBilingual" },
+        "phone": { "type": "string", "minLength": 1 },
+        "whatsapp": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "email": { "type": "string", "format": "email" },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "level"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "name": { "$ref": "#/$defs/localized" },
+              "level": { "$ref": "#/$defs/localized" }
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              { "$ref": "#/$defs/link" },
+              { "required": ["id"] }
+            ]
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["default"],
+      "additionalProperties": false,
+      "properties": {
+        "default": { "$ref": "#/$defs/strictBilingual" }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "period", "role", "company", "tags", "highlights"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "dates": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "$ref": "#/$defs/dateToken" }
+          },
+          "period": { "$ref": "#/$defs/localized" },
+          "role": { "$ref": "#/$defs/localized" },
+          "company": { "$ref": "#/$defs/localized" },
+          "short_company": { "$ref": "#/$defs/localized" },
+          "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "highlights": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "tags", "text"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "tags": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "text": { "$ref": "#/$defs/strictBilingual" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "tags", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "year": { "type": "integer", "minimum": 1990 },
+          "context": { "$ref": "#/$defs/localized" },
+          "name": { "$ref": "#/$defs/localized" },
+          "stack": { "$ref": "#/$defs/localized" },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "links": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/link" }
+          },
+          "description": { "$ref": "#/$defs/strictBilingual" }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "period", "degree"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "dates": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "oneOf": [
+                { "type": "integer" },
+                { "$ref": "#/$defs/dateToken" }
+              ]
+            }
+          },
+          "period": { "$ref": "#/$defs/localized" },
+          "degree": { "$ref": "#/$defs/localized" },
+          "institution": { "type": ["string", "null"] },
+          "institution_full": { "$ref": "#/$defs/localized" },
+          "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+          "diploma_url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+          "note": { "$ref": "#/$defs/localized" },
+          "certs": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/link" }
+          }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "tags", "category", "items"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "category": { "$ref": "#/$defs/strictBilingual" },
+          "items": { "$ref": "#/$defs/localized" },
+          "links": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/link" }
+          }
+        }
+      }
+    }
+  }
+}

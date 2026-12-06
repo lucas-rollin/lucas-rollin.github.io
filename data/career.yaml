@@ -1,0 +1,503 @@
+basics:
+  name: Lucas Rollin Ferreira
+  tagline:
+    en: Full-Stack Developer · Data Analyst · Civil Engineer
+    pt-BR: Desenvolvedor Full-Stack · Analista de Dados · Engenheiro Civil
+  location:
+    en: Florianópolis, Santa Catarina, Brazil
+    pt-BR: Florianópolis, Santa Catarina, Brasil
+  phone: "+55 (61) 99619-5500"
+  whatsapp: https://wa.me/5561996195500
+  email: lucasrollinferreira@gmail.com
+  languages:
+    - id: english
+      name:
+        en: English
+        pt-BR: Inglês
+      level: C2
+    - id: portuguese
+      name:
+        en: Portuguese
+        pt-BR: Português
+      level:
+        en: Native
+        pt-BR: Nativo
+  links:
+    - id: portfolio
+      label:
+        en: portfolio
+        pt-BR: portfólio
+      url: https://lucas-rollin.github.io/
+    - id: github
+      label:
+        en: github
+        pt-BR: github
+      url: https://github.com/lucas-rollin
+    - id: linkedin
+      label:
+        en: linkedin
+        pt-BR: linkedin
+      url: https://www.linkedin.com/in/lucas-rollin-ferreira/
+
+summary:
+  default:
+    en: >
+      Full-stack developer and civil engineer (UFSC) with experience in public-sector
+      regulation, planning, and data analysis. Combine domain knowledge with
+      Python/TypeScript web development, Power BI, and process automation to turn
+      complex operational workflows into daily-use digital tools.
+    pt-BR: >
+      Desenvolvedor full-stack e engenheiro civil (UFSC) com experiência em regulação
+      de serviços públicos, planejamento e análise de dados. Combino conhecimento de
+      domínio com desenvolvimento web em Python/TypeScript, Power BI e automação de
+      processos para transformar fluxos operacionais complexos em ferramentas diárias.
+
+experience:
+  - id: aresc
+    dates: [2024-12, present]
+    period:
+      en: Dec/2024 – Present
+      pt-BR: Dez/2024 – Atual
+    role:
+      en: Civil Engineer
+      pt-BR: Engenheiro Civil
+    company:
+      en: ARESC – Public Services Regulatory Agency of SC
+      pt-BR: ARESC – Agência de Regulação de Serviços Públicos de SC
+    short_company: ARESC
+    url: https://www.aresc.sc.gov.br/
+    tags: [swe, civil, data]
+    highlights:
+      - id: aresc-regsys
+        tags: [swe]
+        text:
+          en: Lead the Ombudsman module of a modular Django, HTMX, Alpine.js, and Tailwind CSS web application, including its public submission interface.
+          pt-BR: Lidero o módulo de Ouvidoria de uma aplicação web modular em Django, HTMX, Alpine.js e Tailwind CSS, incluindo sua interface pública de registro.
+      - id: aresc-automation
+        tags: [swe, civil, data]
+        text:
+          en: Automated data and operational routines with Python and Google Apps Script, cutting operational time by 40%.
+          pt-BR: Automatizei rotinas de dados e processos operacionais com Python e Google Apps Script, reduzindo o tempo operacional em 40%.
+      - id: aresc-bi
+        tags: [civil, data]
+        text:
+          en: Build regulatory indicator dashboards in Power BI and Google Sheets.
+          pt-BR: Construção de painéis de indicadores regulatórios no Power BI e Google Sheets.
+
+  - id: freelance-dev
+    dates: [2024-11, 2026-02]
+    period:
+      en: Nov/2024 – Feb/2026
+      pt-BR: Nov/2024 – Fev/2026
+    role:
+      en: Full-Stack Developer & Cost Estimator (Freelancer)
+      pt-BR: Desenvolvedor Full-Stack e Orçamentista (Freelancer)
+    company:
+      en: Self-employed
+      pt-BR: Autônomo
+    short_company:
+      en: Freelance
+      pt-BR: Freelance
+    url: https://lucas-rollin.github.io/
+    tags: [swe, civil]
+    highlights:
+      - id: freelance-webapp
+        tags: [swe, civil]
+        text:
+          en: Developed a Web App for construction project cost estimation using Django, HTMX and Alpine.js.
+          pt-BR: Desenvolvi aplicação web para orçamento de obras usando Django, HTMX e Alpine.js.
+      - id: freelance-sql
+        tags: [swe, civil, data]
+        text:
+          en: Designed a SQL database to structure cost inputs and compositions.
+          pt-BR: Modelei banco de dados SQL para estruturar insumos e composições de custos.
+      - id: freelance-bi-auto
+        tags: [data, swe]
+        text:
+          en: Delivered Power BI dashboards and workflow automations for clients across industries.
+          pt-BR: Entreguei painéis em Power BI e automações de fluxos operacionais para clientes de diversos segmentos.
+
+  - id: scgas
+    dates: [2023-09, 2024-07]
+    period:
+      en: Sep/2023 – Jul/2024
+      pt-BR: Set/2023 – Jul/2024
+    role:
+      en: Planning & Market Intelligence Intern
+      pt-BR: Estagiário de Planejamento e Inteligência de Mercado
+    company:
+      en: SCGÁS
+      pt-BR: SCGÁS
+    short_company: SCGÁS
+    url: https://www.scgas.com.br/
+    tags: [civil, data]
+    highlights:
+      - id: scgas-bi
+        tags: [civil, data]
+        text:
+          en: Created Power BI dashboards to analyze the pipeline project portfolio.
+          pt-BR: Criei painéis no Power BI para analisar o portfólio de projetos de redes de gás.
+      - id: scgas-bpmn
+        tags: [civil]
+        text:
+          en: Mapped and optimized project management processes using BPMN (Bizagi).
+          pt-BR: Mapeei e otimizei processos de gestão de projetos com BPMN (Bizagi).
+      - id: scgas-gis
+        tags: [civil, data]
+        text:
+          en: Conducted geospatial and statistical studies with QGIS and Power BI, identifying potential customers.
+          pt-BR: Conduzi estudos geoespaciais e estatísticos com QGIS e Power BI para identificar potenciais clientes.
+
+  - id: dcampos
+    dates: [2022-04, 2023-07]
+    period:
+      en: Apr/2022 – Jul/2023
+      pt-BR: Abr/2022 – Jul/2023
+    role:
+      en: Planning & Civil Engineering Intern
+      pt-BR: Estagiário de Planejamento e Engenharia Civil
+    company:
+      en: D'Campos Construction Company
+      pt-BR: D'Campos Construtora
+    short_company: D'Campos Construtora
+    url: https://www.dacampos.com.br/
+    tags: [civil]
+    highlights:
+      - id: dcampos-obras
+        tags: [civil]
+        text:
+          en: Monitored 4 vertical construction projects (~12,000 m²), tracking schedule, quality, and quantities.
+          pt-BR: Acompanhei 4 obras verticais (~12.000 m²), controlando cronograma, qualidade e quantitativos.
+      - id: dcampos-planejamento
+        tags: [civil]
+        text:
+          en: Developed physical schedules in MS Project and quantity controls using the Sienge ERP system.
+          pt-BR: Elaborei cronogramas físico-financeiros no MS Project e controles de quantitativos no ERP Sienge.
+      - id: dcampos-qualidade
+        tags: [civil]
+        text:
+          en: Created service manuals and verification checklists (FVS) to standardize quality.
+          pt-BR: Elaborei manuais de serviço e fichas de verificação de serviços (FVS) para padronizar a qualidade.
+
+projects:
+  - id: rota-energetica
+    year: 2026
+    context: UNINTER
+    name: Rota Energética
+    stack: React, TypeScript, Astro, Python, Polars, ECharts
+    tags: [swe, data, civil]
+    links:
+      - label:
+          en: GitHub
+          pt-BR: GitHub
+        url: https://github.com/lucas-rollin/rota-energetica
+      - label:
+          en: Live Demo
+          pt-BR: Demo ao Vivo
+        url: https://lucas-rollin.github.io/rota-energetica/
+    description:
+      en: Interactive heavy-fleet TCO and emissions simulator in Brazil powered by a Python/Polars data pipeline and React/ECharts visualizations.
+      pt-BR: Simulador interativo de TCO e emissões para frotas pesadas no Brasil, com pipeline de dados em Python/Polars e visualizações em React e ECharts.
+
+  - id: django-htmx-nav
+    year: 2026
+    context: Open Source
+    name: django-htmx-nav
+    stack: Python, Django, HTMX, Alpine.js
+    tags: [swe]
+    links:
+      - label:
+          en: GitHub
+          pt-BR: GitHub
+        url: https://github.com/lucas-rollin/django-htmx-nav
+      - label:
+          en: Docs & Benchmark
+          pt-BR: Docs e Benchmark
+        url: https://lucas-rollin.github.io/django-htmx-nav/
+    description:
+      en: Open-source library for declarative server-driven partial navigation, featuring a benchmark comparing 8 architectural approaches.
+      pt-BR: Biblioteca open-source para navegação parcial declarativa orientada pelo servidor, com benchmark comparativo de 8 arquiteturas.
+
+  - id: docs-site
+    year: 2026
+    context: Open Source
+    name: docs-site
+    stack: Python, JavaScript
+    tags: [swe]
+    links:
+      - label:
+          en: GitHub
+          pt-BR: GitHub
+        url: https://github.com/lucas-rollin/docs-site
+    description:
+      en: Open-source static documentation site generator compiling local folders into searchable web docs.
+      pt-BR: Gerador open-source de documentação estática que compila pastas locais em sites pesquisáveis.
+
+  - id: htmx-invaders
+    year: 2026
+    context: UNINTER
+    name: HTMX Invaders
+    stack: Python, pygame-ce, WebAssembly
+    tags: [swe]
+    links:
+      - label:
+          en: GitHub
+          pt-BR: GitHub
+        url: https://github.com/lucas-rollin/htmx-invaders
+    description:
+      en: Browser arcade game built with Python and pygame-ce compiled to WebAssembly.
+      pt-BR: Jogo de navegador desenvolvido em Python com pygame-ce compilado para WebAssembly.
+
+  - id: gas-tariff-dashboard
+    year: 2025
+    context: ARESC
+    name:
+      en: Gas Tariff Regulatory Dashboard
+      pt-BR: Painel Regulatório de Tarifas de Gás
+    stack: Power BI, DAX, Power Query
+    tags: [data, civil]
+    links:
+      - label:
+          en: Live Dashboard
+          pt-BR: Painel Público
+        url: https://aresc.sc.gov.br/conta-grafica-power-bi/
+    description:
+      en: Public ARESC Power BI dashboard tracking the Gas and Transport Price Adjustment Index (IRPGT) and regulatory account balance (Res. 73/2016).
+      pt-BR: Painel público da ARESC monitorando o Índice de Reajuste do Preço do Gás e Transporte (IRPGT) e a Conta Gráfica (Res. 73/2016).
+
+  - id: costplan
+    year: 2025
+    context: Freelance
+    name: Costplan
+    stack: Python, Django, HTMX, Alpine.js, SQL
+    tags: [swe, civil]
+    links:
+      - label:
+          en: GitHub (Core)
+          pt-BR: GitHub (Core)
+        url: https://github.com/lucas-rollin/costplan-core
+    description:
+      en: Construction and gas network cost estimation web app featuring unit price compositions and ABC curve analytics.
+      pt-BR: Aplicação web de orçamentação de obras e redes de gás com composições de preços unitários e análise de curva ABC.
+
+  - id: mmo-theorycrafting
+    year: 2025
+    context: Hobby
+    name:
+      en: MMO Theorycrafting Sheets
+      pt-BR: Planilhas de Theorycrafting para MMOs
+    stack: Google Sheets
+    tags: [data]
+    links:
+      - label:
+          en: Details
+          pt-BR: Detalhes
+        url: https://lucas-rollin.github.io/projects/mmo-theorycrafting/
+    description:
+      en: Analytical Google Sheets workbooks with weighted ranking models, heatmaps, and progression trackers for ESO and GW2.
+      pt-BR: Planilhas analíticas no Google Sheets com modelos de ranqueamento ponderado, mapas de calor e controle de progressão para ESO e GW2.
+
+  - id: costplan-core
+    year: 2024
+    context: Harvard CS50 Web
+    name: Costplan Core
+    stack: Python, Django, JavaScript, SQL
+    tags: [swe, civil]
+    links:
+      - label:
+          en: GitHub
+          pt-BR: GitHub
+        url: https://github.com/lucas-rollin/costplan-core
+    description:
+      en: Open-source civil construction cost estimation web app and CS50 Web capstone with unit price compositions.
+      pt-BR: Aplicação web open-source de orçamentação de obras e projeto final do CS50 Web com composições de preços unitários.
+
+  - id: hardplan-erp
+    year: 2024
+    context: Harvard CS50 SQL
+    name: Hardplan ERP
+    stack: SQL
+    tags: [data, civil]
+    links:
+      - label:
+          en: GitHub
+          pt-BR: GitHub
+        url: https://github.com/lucas-rollin/hardplan-erp
+    description:
+      en: Relational database modeling for a civil construction ERP covering budgets, schedules, and resource control (CS50 SQL).
+      pt-BR: Modelagem de banco de dados relacional para ERP de construção civil cobrindo orçamentos, cronogramas e controle de recursos (CS50 SQL).
+
+  - id: budgetpy
+    year: 2024
+    context: Harvard CS50P
+    name: Budgetpy
+    stack: Python
+    tags: [civil, data]
+    links:
+      - label:
+          en: GitHub
+          pt-BR: GitHub
+        url: https://github.com/lucas-rollin/budgetpy
+    description:
+      en: Command-line cost estimation tool automating construction budget calculations from SINAPI reference tables.
+      pt-BR: Ferramenta CLI para automação de orçamentos de construção civil a partir das tabelas de referência SINAPI.
+
+  - id: hardplan
+    year: 2024
+    context: Harvard CS50x
+    name: Hardplan
+    stack: Python, Flask, SQL, JavaScript
+    tags: [civil, swe]
+    links:
+      - label:
+          en: GitHub
+          pt-BR: GitHub
+        url: https://github.com/lucas-rollin/hardplan
+    description:
+      en: Construction project scheduling web application implementing Critical Path Method (CPM) and Line of Balance (LOB) algorithms.
+      pt-BR: Aplicação web de planejamento de obras implementando algoritmos de Caminho Crítico (CPM) e Linha de Balanço (LOB).
+
+education:
+  - id: uninter-ads
+    dates: [2025, 2028]
+    period: 2025 – 2028
+    degree:
+      en: Technologist in Systems Analysis and Development
+      pt-BR: Tecnologia em Análise e Desenvolvimento de Sistemas
+    institution: UNINTER
+    institution_full:
+      en: UNINTER International University Center
+      pt-BR: Centro Universitário Internacional UNINTER
+    url: https://www.uninter.com/graduacao/a-distancia/tecnologia-em-analise-e-desenvolvimento-de-sistemas/
+    note:
+      en: 100% merit scholarship (ENEM)
+      pt-BR: Bolsa integral por mérito (ENEM)
+
+  - id: ufsc-civil
+    dates: [2017, 2024]
+    period: 2017 – 2024
+    degree:
+      en: B.Sc. in Civil Engineering
+      pt-BR: Bacharelado em Engenharia Civil
+    institution: UFSC
+    institution_full:
+      en: Federal University of Santa Catarina (UFSC)
+      pt-BR: Universidade Federal de Santa Catarina (UFSC)
+    url: https://ufsc.br/
+    diploma_url: https://lucas-rollin.github.io/pdf/degree_civil_engineering.pdf
+    note:
+      en: GPA 8.8/10.0
+      pt-BR: IAP 8,8/10,0
+
+  - id: harvard-cs50
+    dates: [2024, 2024]
+    period: "2024"
+    degree:
+      en: Harvard CS50
+      pt-BR: Harvard CS50
+    institution: null
+    institution_full: Harvard University
+    url: https://cs50.harvard.edu/x/
+    certs:
+      - id: cs50-x
+        year: 2024
+        context: Harvard
+        label: CS50x
+        url: https://cs50.harvard.edu/certificates/749b8004-bdf8-4aff-8760-a7ce7ab92441.pdf
+      - id: cs50-py
+        year: 2024
+        context: Harvard
+        label: CS50P
+        url: https://cs50.harvard.edu/certificates/317cb3ff-5e02-4823-ae24-08dff6d4e134.pdf
+      - id: cs50-sql
+        year: 2024
+        context: Harvard
+        label: CS50 SQL
+        url: https://cs50.harvard.edu/certificates/9de338fb-dee1-4436-b249-a65998b4e31a.pdf
+      - id: cs50-web
+        year: 2024
+        context: Harvard
+        label: CS50 Web
+        url: https://cs50.harvard.edu/certificates/7b5649b0-bff5-4366-bfcb-8a195180612b.pdf
+      - id: cs50-ai
+        year: 2024
+        context: Harvard
+        label: CS50AI
+        url: https://cs50.harvard.edu/certificates/d10066af-9b17-4135-83f6-de9a507eaac0.pdf
+
+  - id: planning-certs
+    dates: [2023, 2023]
+    period: "2023"
+    degree:
+      en: Planning Certifications
+      pt-BR: Certificações em Planejamento
+    institution: null
+    certs:
+      - id: ecthos-msproject
+        year: 2023
+        context: Ecthos
+        label:
+          en: MS Project (Ecthos)
+          pt-BR: MS Project (Ecthos)
+        url: https://lucas-rollin.github.io/pdf/ecthos.pdf
+      - id: formacao-plena-planning
+        year: 2023
+        context: Formação Plena
+        label:
+          en: Project Planning (Formação Plena)
+          pt-BR: Planejamento e Controle (Formação Plena)
+        url: https://jornadaprofalexamarante.eveclass.com/pt/certificado/6474cf161a3b7c7e25b3d598
+
+skills:
+  - id: frontend-web
+    tags: [swe]
+    category:
+      en: Frontend & Web
+      pt-BR: Frontend e Web
+    items:
+      en: React, TypeScript, JavaScript, HTML/CSS, Tailwind CSS, Astro, HTMX, Alpine.js.
+      pt-BR: React, TypeScript, JavaScript, HTML/CSS, Tailwind CSS, Astro, HTMX, Alpine.js.
+
+  - id: backend-scripting
+    tags: [swe, data]
+    category:
+      en: Backend & Automation
+      pt-BR: Backend e Automação
+    items:
+      en: Python (Django/FastAPI), Node.js, SQL, Google Apps Script, Git, GitHub Actions.
+      pt-BR: Python (Django/FastAPI), Node.js, SQL, Google Apps Script, Git, GitHub Actions.
+
+  - id: data-bi
+    tags: [swe, civil, data]
+    category:
+      en: Data & BI
+      pt-BR: Dados e BI
+    items:
+      en: Power BI (DAX, Power Query), Advanced Excel, Pandas, Polars, ECharts.
+      pt-BR: Power BI (DAX, Power Query), Excel Avançado, Pandas, Polars, ECharts.
+
+  - id: eng-planning
+    tags: [civil]
+    category:
+      en: Engineering & Planning
+      pt-BR: Engenharia e Planejamento
+    items:
+      en: MS Project, Sienge ERP, Bizagi (BPMN), QGIS, AutoCAD.
+      pt-BR: MS Project, Sienge ERP, Bizagi (BPMN), QGIS, AutoCAD.
+
+  - id: languages
+    tags: [swe, civil, data]
+    category:
+      en: Languages
+      pt-BR: Idiomas
+    items:
+      en: Fluent English (C2 – EF SET, 2022), Native Portuguese.
+      pt-BR: Inglês fluente (C2 – EF SET, 2022), Português nativo.
+    links:
+      - id: efset-c2
+        year: 2022
+        context: EF SET
+        label:
+          en: Certificate
+          pt-BR: Certificado
+        url: https://cert.efset.org/hw5N8w
