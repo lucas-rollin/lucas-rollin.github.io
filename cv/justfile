@@ -55,6 +55,10 @@ apply name lang="en": validate check-version
 	typst compile --root .. --font-path fonts src/cv.typ "dist/cv-app-{{ name }}-{{ lang }}.pdf" \
 		--input "lang={{ lang }}" --input "track=applications/{{ name }}" --input strict=true
 
+# Generate a compact web-LLM prompt for tailoring a new application profile
+prompt lang="en" *args:
+	uv run --project .. python ../scripts/cv_prompt.py --lang "{{ lang }}" {{ args }}
+
 # Watch a profile with non-strict overflow warning banner for VS Code / live editing
 watch track="general" lang="en":
 	mkdir -p dist
