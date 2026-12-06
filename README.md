@@ -25,7 +25,7 @@ The personal portfolio, resume website, and Typst CV pipeline of **Lucas Rollin 
 │   └── deploy.yml                # Automated GitHub Pages build & deploy (on portfolio/general changes)
 ├── .vscode/                      # Tinymist font/root config & YAML schema bindings
 ├── content/                      # Zola routes & long-form Markdown articles
-├── cv/                           # Typst CV template, fonts, profiles & justfile
+├── cv/                           # Typst CV template, fonts & role profiles
 ├── data/
 │   ├── career.yaml               # Canonical bilingual career pool
 │   ├── portfolio.yaml            # Portfolio media, layout & archive config
@@ -46,8 +46,7 @@ The personal portfolio, resume website, and Typst CV pipeline of **Lucas Rollin 
 ### Prerequisites
 
 - [Zola](https://www.getzola.org/documentation/getting-started/installation/) (`>= 0.23.6`)
-- [Typst CLI](https://typst.app/) (`0.15.1`)
-- [just](https://just.systems/) (`>= 1.59`) & `poppler-utils` (`pdftotext`, for CV checks)
+- [Typst CLI](https://typst.app/) (`0.15.1`) & `poppler-utils` (`pdftotext`, for CV checks)
 - [Node.js](https://nodejs.org/) (`>= 22`) & `npm`
 - [uv](https://docs.astral.sh/uv/)
 
@@ -66,11 +65,11 @@ uv sync
 | :--- | :--- |
 | **Validate Data & Profiles** | `uv run python scripts/validate.py` |
 | **Build Public Portfolio PDFs** | `npm run build:pdf` |
-| **Build & Verify All CVs** | `just -f cv/justfile text-check` |
+| **Build & Verify All CVs** | `uv run python scripts/cv.py text-check` |
 | **Start Dev Server** | `npm run watch` |
 | **Production Build** | `npm run build:site` |
 | **Run All CI Checks** | `npm run check` |
 
 ### Tailored Application Profiles
 
-Place company-specific vacancy profiles under `cv/data/profiles/applications/<company>.yaml` (gitignored) and compile with `just -f cv/justfile apply <company> en`.
+Place company-specific vacancy profiles under `cv/data/profiles/applications/<company>.yaml` (gitignored) and compile with `uv run python scripts/cv.py apply <company> en`.

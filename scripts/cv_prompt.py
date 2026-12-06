@@ -129,14 +129,16 @@ def copy_to_clipboard(text: str) -> str | None:
     return None
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+def add_arguments(parser: argparse.ArgumentParser) -> None:
+    """Register CLI arguments for generating a tailored CV web-LLM prompt."""
     parser.add_argument("--lang", choices=SUPPORTED_LANGS, default="en", help="Target CV language")
     parser.add_argument("--paper", choices=VALID_PAPERS, default="a4", help="Target paper size")
     parser.add_argument("--spec", type=str, default=None, help="Path to job spec text file (or '-' for stdin)")
     parser.add_argument("--copy", action="store_true", help="Copy prompt to system clipboard if available")
-    args = parser.parse_args()
 
+
+def run(args: argparse.Namespace) -> int:
+    """Execute prompt generation from parsed CLI arguments."""
     if args.spec == "-":
         job_spec = sys.stdin.read().strip()
     elif args.spec:
@@ -160,6 +162,12 @@ def main() -> int:
 
     print(prompt, end="")
     return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_arguments(parser)
+    return run(parser.parse_args())
 
 
 if __name__ == "__main__":
