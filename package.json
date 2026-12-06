@@ -14,10 +14,10 @@
     "check": "uv run python scripts/validate.py && just -f cv/justfile text-check && npx biome check . && uv run djlint --lint --check . && uv run mdformat --check content/ && npm run build:site"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
-    "daisyui": "^5.8.2",
+    "daisyui": "^5.8.3",
     "esbuild": "^0.28.2",
     "tailwindcss": "^4.3.3"
   }
