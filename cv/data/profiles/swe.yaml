@@ -1,0 +1,39 @@
+langs: [en, pt-BR]
+
+summary:
+  en: >
+    Full-stack developer and civil engineer (UFSC) focused on Python (Django/FastAPI),
+    TypeScript, and data-driven web systems. Experienced in building modular web
+    applications, automating workflows, and turning complex operational requirements
+    into reliable software.
+  pt-BR: >
+    Desenvolvedor full-stack e engenheiro civil (UFSC) com foco em Python (Django/FastAPI),
+    TypeScript e sistemas web orientados a dados. Experiência no desenvolvimento de
+    aplicações web modulares, automação de fluxos e transformação de regras complexas
+    em software confiável.
+
+experience:
+  select:
+    - id: aresc
+      bullets: [aresc-regsys, aresc-automation]
+    - id: freelance-dev
+      bullets: [freelance-webapp, freelance-sql]
+
+projects:
+  select:
+    - django-htmx-nav
+    - rota-energetica
+    - docs-site
+
+education:
+  select:
+    - uninter-ads
+    - ufsc-civil
+    - harvard-cs50
+
+skills:
+  select:
+    - frontend-web
+    - backend-scripting
+    - data-bi
+    - languages

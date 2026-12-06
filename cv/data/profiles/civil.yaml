@@ -1,0 +1,42 @@
+langs: [en, pt-BR]
+
+summary:
+  en: >
+    Civil engineer (UFSC) and developer with experience in public utility regulation,
+    infrastructure planning, construction scheduling, and cost estimation. Combines
+    regulatory and field planning practice with Python, SQL, GIS, and BI tools to
+    improve operational oversight and project control.
+  pt-BR: >
+    Engenheiro civil (UFSC) e desenvolvedor com experiência em regulação de serviços
+    públicos, planejamento de infraestrutura, controle de obras e orçamentação.
+    Une prática regulatória e de planejamento a ferramentas Python, SQL, GIS e BI
+    para aprimorar o acompanhamento operacional e o controle de projetos.
+
+experience:
+  select:
+    - id: aresc
+      bullets: [aresc-automation, aresc-bi]
+    - id: scgas
+      bullets: [scgas-bi, scgas-bpmn, scgas-gis]
+    - id: dcampos
+      bullets: [dcampos-obras, dcampos-planejamento, dcampos-qualidade]
+    - id: freelance-dev
+      bullets: [freelance-webapp, freelance-sql]
+
+projects:
+  select:
+    - gas-tariff-dashboard
+    - costplan
+    - hardplan
+
+education:
+  select:
+    - uninter-ads
+    - ufsc-civil
+    - harvard-cs50
+
+skills:
+  select:
+    - eng-planning
+    - data-bi
+    - languages
