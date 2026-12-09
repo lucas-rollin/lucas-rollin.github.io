@@ -7,10 +7,9 @@ The personal portfolio, resume website, and Typst CV pipeline of **Lucas Rollin 
 - **Canonical Data (`data/`):**
   - `data/career.yaml`: Single bilingual master dataset (`en`, `pt-BR`) for experience, projects, education, certificates, skills, and public contact links.
   - `data/portfolio.yaml`: Portfolio-only presentation metadata (about paragraphs, image galleries, institution logos, archive ordering) keyed by the same canonical IDs.
-  - `scripts/validate.py` validates bilingual parity, schema rules, static image assets, and ID cross-references across `career.yaml`, `portfolio.yaml`, and all CV profiles.
-  - `scripts/build_portfolio_data.py` compiles `data/generated/*.json` (gitignored) consumed by Zola templates via `load_data()`.
+  - `scripts/validate.py` and `scripts/build_portfolio_data.py` validate schemas/assets/IDs and compile `data/generated/*.json` (gitignored) consumed by Zola templates via `load_data()` (see [scripts/README.md](scripts/README.md)).
 - **Curriculum Vitae (`cv/`):**
-  - Built with [Typst](https://typst.app/) (`0.15.1`), pinned `LiberationSans` fonts, and role profiles under `cv/data/profiles/` (`general`, `swe`, `civil`, `data`).
+  - Built with [Typst](https://typst.app/) (`0.15.1`), pinned `LiberationSans` fonts, and role profiles under `cv/data/profiles/` (`general`, `swe`, `civil`, `data`); see [cv/README.md](cv/README.md) for authoring and compilation commands.
   - Public PDFs (`static/pdf/resume.pdf` and `static/pdf/curriculo.pdf`) are generated automatically from `cv/data/profiles/general.yaml` during build/deploy and are gitignored.
   - Tailored application profiles under `cv/data/profiles/applications/*.yaml` are gitignored so job applications stay local/private.
 - **Static Site (`content/`, `templates/`, `static/`):**
@@ -25,15 +24,13 @@ The personal portfolio, resume website, and Typst CV pipeline of **Lucas Rollin 
 │   └── deploy.yml                # Automated GitHub Pages build & deploy (on portfolio/general changes)
 ├── .vscode/                      # Tinymist font/root config & YAML schema bindings
 ├── content/                      # Zola routes & long-form Markdown articles
-├── cv/                           # Typst CV template, fonts & role profiles
+├── cv/                           # Typst CV template, fonts & role profiles (see cv/README.md)
 ├── data/
 │   ├── career.yaml               # Canonical bilingual career pool
 │   ├── portfolio.yaml            # Portfolio media, layout & archive config
 │   └── generated/                # Build-time JSON datasets for Zola (gitignored)
 ├── schemas/                      # JSON schemas for career.yaml & portfolio.yaml
-├── scripts/
-│   ├── validate.py               # Unified data + profile + asset validator
-│   └── build_portfolio_data.py   # Zola JSON generator
+├── scripts/                      # Python build, validation, CV & dev tools (see scripts/README.md)
 ├── static/                       # CSS, JS, images, and PDFs (resume/curriculo generated)
 ├── templates/                    # Tera v2 HTML templates
 ├── package.json                  # Node/npm build & check scripts
@@ -63,13 +60,13 @@ uv sync
 
 | Task | Command |
 | :--- | :--- |
-| **Validate Data & Profiles** | `uv run python scripts/validate.py` |
-| **Build Public Portfolio PDFs** | `npm run build:pdf` |
-| **Build & Verify All CVs** | `uv run python scripts/cv.py text-check` |
 | **Start Dev Server** | `npm run watch` |
-| **Production Build** | `npm run build:site` |
+| **Production Build** | `npm run build` |
 | **Run All CI Checks** | `npm run check` |
 
-### Tailored Application Profiles
+- **CV commands & tailoring:** see [cv/README.md](cv/README.md)
+- **Individual Python scripts:** see [scripts/README.md](scripts/README.md)
 
-Place company-specific vacancy profiles under `cv/data/profiles/applications/<company>.yaml` (gitignored) and compile with `uv run python scripts/cv.py apply <company> en`.
+### Portfolio Data & Live Reload
+
+Zola templates load compiled datasets from `data/generated/*.json` via `load_data()` rather than reading `data/*.yaml` directly. Always use `npm run watch` (instead of bare `zola serve`) during development: it builds `data/generated/*.json` and public PDFs first, then runs Tailwind, esbuild, `build_portfolio_data.py --watch`, and `zola serve --extra-watch-path data/generated` together so edits to `data/career.yaml` or `data/portfolio.yaml` automatically regenerate JSON and trigger a Zola reload. Extra flags after `--` are forwarded to `zola serve` (for example, `npm run watch -- --open`).
