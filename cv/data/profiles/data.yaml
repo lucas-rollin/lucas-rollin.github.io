@@ -25,7 +25,7 @@ projects:
   select:
     - rota-energetica
     - gas-tariff-dashboard
-    - budgetpy
+    - regsys
 
 education:
   select:

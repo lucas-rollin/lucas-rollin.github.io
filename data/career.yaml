@@ -165,6 +165,21 @@ experience:
           pt-BR: Elaborei manuais de serviço e fichas de verificação de serviços (FVS) para padronizar a qualidade.
 
 projects:
+  - id: regsys
+    year: 2026
+    context: ARESC
+    name: RegSys
+    stack: [Python, Django, HTMX, Alpine.js, Tailwind CSS, PostgreSQL, Redis, Docker]
+    tracks: [swe, data]
+    links:
+      - label:
+          en: Live Portal
+          pt-BR: Portal Público
+        url: https://ouvid.aresc.sc.gov.br/
+    description:
+      en: Public-sector regulatory and ombudsman modular platform with a citizen portal, interdepartmental workflows, LGPD audit logging, and BI dashboards with PDF/CSV exports.
+      pt-BR: Plataforma modular pública de regulação e ouvidoria com portal do cidadão, fluxos intersetoriais, auditoria LGPD e dashboards de BI com exportações em PDF/CSV.
+
   - id: rota-energetica
     year: 2026
     context: UNINTER

@@ -49,6 +49,31 @@ experience:
 
 projects:
   featured:
+    - id: regsys
+      description:
+        en: Public-sector regulatory and ombudsman modular platform with a citizen portal, interdepartmental workflows, LGPD audit logging, and BI dashboards with PDF/CSV exports.
+        pt-BR: Plataforma modular pública de regulação e ouvidoria com portal do cidadão, fluxos intersetoriais, auditoria LGPD e dashboards de BI com exportações em PDF/CSV.
+      tags:
+        en: [Python, Django, HTMX, Alpine.js, Tailwind CSS, PostgreSQL, Docker, Public Regulation]
+        pt-BR: [Python, Django, HTMX, Alpine.js, Tailwind CSS, PostgreSQL, Docker, Setor Público]
+      media:
+        - type: image
+          src: /img/projects/regsys-dashboard.png
+          alt:
+            en: RegSys staff workspace and BI reporting dashboard displaying ECharts metrics.
+            pt-BR: Painel operacional e de BI do RegSys exibindo indicadores em ECharts.
+          caption:
+            en: Staff workspace with interdepartmental routing and live BI dashboards
+            pt-BR: Painel da equipe com tramitação intersetorial e dashboards de BI
+        - type: image
+          src: /img/projects/regsys-portal.png
+          alt:
+            en: RegSys public ombudsman portal showing the submission interface and protocol lookup.
+            pt-BR: Portal público da ouvidoria no RegSys exibindo a interface de registro de manifestações e consulta por protocolo.
+          caption:
+            en: Public Citizen Portal for submitting and tracking ombudsman requests
+            pt-BR: Portal do Cidadão para registro e acompanhamento de manifestações
+  
     - id: rota-energetica
       description:
         en: Interactive heavy-fleet energy transition simulator comparing diesel, CNG, biomethane, and electric Total Cost of Ownership (TCO) and emissions in Brazil, powered by a Python/Polars data pipeline and React/ECharts visualizations.
@@ -62,21 +87,6 @@ projects:
           caption:
             en: 5-year TCO simulator with interactive parameter sliders and KPI cards
             pt-BR: Simulador de TCO em 5 anos com controles interativos e cartões de KPIs
-
-    - id: django-htmx-nav
-      description:
-        en: A Django + HTMX navigation library for declarative, server-driven partial updates, with an interactive benchmark comparing 8 architectural approaches and a comprehensive guide to HTMX navigation patterns.
-        pt-BR: Uma biblioteca de navegação para Django + HTMX que permite atualizações parciais declarativas e orientadas pelo servidor, com um benchmark interativo comparando 8 abordagens arquiteturais e um guia completo sobre padrões de navegação com HTMX.
-      tags: [Python, Django, HTMX, Alpine.js, CI/CD]
-      media:
-        - type: image
-          src: /img/projects/django-htmx-nav.png
-          alt:
-            en: Social preview for django-htmx-nav, showing a Python library for server-driven navigation in HTMX with Django, complete with a code snippet and installation command.
-            pt-BR: Prévia social do django-htmx-nav, destacando uma biblioteca Python para navegação orientada ao servidor com HTMX em Django, acompanhada de trecho de código e comando de instalação.
-          caption:
-            en: A Python library for seamless server-driven navigation with Django and HTMX
-            pt-BR: Biblioteca Python para navegação fluida orientada ao servidor com Django e HTMX
 
     - id: gas-tariff-dashboard
       title:
@@ -124,6 +134,12 @@ projects:
             pt-BR: Costplan Core, o projeto final em código aberto do CS50W
 
   archive:
+    - id: regsys
+      description:
+        en: Public-sector regulatory and ombudsman platform
+        pt-BR: Plataforma pública de regulação e ouvidoria
+      tags: [Python, Django, HTMX, Alpine.js, PostgreSQL]
+
     - id: rota-energetica
       description:
         en: Heavy fleet energy transition simulator
