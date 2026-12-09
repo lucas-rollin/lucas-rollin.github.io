@@ -73,7 +73,7 @@ jobs:
           tool: zola@0.23.6
 
       - name: Build Website (Data + Public PDFs + Tailwind + Zola)
-        run: npm run build:site
+        run: npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
