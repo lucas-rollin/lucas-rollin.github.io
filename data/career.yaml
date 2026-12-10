@@ -40,16 +40,16 @@ basics:
 
 summary:
   default:
-    en: >
+    en: >-
       Full-stack developer and civil engineer (UFSC) with experience in public-sector
-      regulation, planning, and data analysis. Combine domain knowledge with
-      Python/TypeScript web development, Power BI, and process automation to turn
-      complex operational workflows into daily-use digital tools.
-    pt-BR: >
+      regulation, planning, and data analysis. I pair domain knowledge with
+      Python/TypeScript development, Power BI, and automation to turn complex
+      operational workflows into tools people use daily.
+    pt-BR: >-
       Desenvolvedor full-stack e engenheiro civil (UFSC) com experiência em regulação
-      de serviços públicos, planejamento e análise de dados. Combino conhecimento de
-      domínio com desenvolvimento web em Python/TypeScript, Power BI e automação de
-      processos para transformar fluxos operacionais complexos em ferramentas diárias.
+      de serviços públicos, planejamento e análise de dados. Uno conhecimento de
+      domínio a desenvolvimento em Python/TypeScript, Power BI e automação para
+      transformar fluxos operacionais complexos em ferramentas de uso diário.
 
 experience:
   - id: aresc
@@ -67,18 +67,18 @@ experience:
       - id: aresc-regsys
         tracks: [swe]
         text:
-          en: Lead the Ombudsman module of a modular Django, HTMX, Alpine.js, and Tailwind CSS web application, including its public submission interface.
-          pt-BR: Lidero o módulo de Ouvidoria de uma aplicação web modular em Django, HTMX, Alpine.js e Tailwind CSS, incluindo sua interface pública de registro.
+          en: Co-built RegSys, the agency's modular web platform (2 developers) — architecture, Ombudsman module, CI/CD pipelines.
+          pt-BR: Co-desenvolvi o RegSys, plataforma web modular da agência (equipe de 2 devs) — arquitetura, módulo de Ouvidoria e pipelines de CI/CD.
       - id: aresc-automation
         tracks: [swe, civil, data]
         text:
-          en: Automated data and operational routines with Python and Google Apps Script, cutting operational time by 40%.
-          pt-BR: Automatizei rotinas de dados e processos operacionais com Python e Google Apps Script, reduzindo o tempo operacional em 40%.
+          en: Automated data and operational routines (Python, Apps Script), cutting operational time by 40%.
+          pt-BR: Automatizei rotinas de dados e operacionais (Python, Apps Script), reduzindo o tempo operacional em 40%.
       - id: aresc-bi
         tracks: [civil, data]
         text:
           en: Build regulatory indicator dashboards in Power BI and Google Sheets.
-          pt-BR: Construção de painéis de indicadores regulatórios no Power BI e Google Sheets.
+          pt-BR: Construo dashboards de indicadores regulatórios em Power BI e Google Sheets.
 
   - id: freelance-dev
     dates: [2024-11, 2026-02]
@@ -90,23 +90,24 @@ experience:
       pt-BR: Autônomo
     short_company: Freelance
     url: https://lucas-rollin.github.io/
-    tracks: [swe, civil]
+    tracks: [swe, civil, data]
     highlights:
+      # The product itself (features, ABC curve, stack) lives in the costplan project.
       - id: freelance-webapp
         tracks: [swe, civil]
         text:
-          en: Developed a Web App for construction project cost estimation using Django, HTMX and Alpine.js.
-          pt-BR: Desenvolvi aplicação web para orçamento de obras usando Django, HTMX e Alpine.js.
+          en: Built and shipped a cost estimation web app for construction budgets.
+          pt-BR: Desenvolvi e entreguei uma aplicação web de orçamento de obras.
       - id: freelance-sql
-        tracks: [swe, civil, data]
+        tracks: [civil, data]
         text:
-          en: Designed a SQL database to structure cost inputs and compositions.
-          pt-BR: Modelei banco de dados SQL para estruturar insumos e composições de custos.
+          en: Modeled the SQL database behind cost inputs and unit-price compositions.
+          pt-BR: Modelei o banco de dados SQL de insumos e composições de custos.
       - id: freelance-bi-auto
-        tracks: [data, swe]
+        tracks: [swe, data]
         text:
           en: Delivered Power BI dashboards and workflow automations for clients across industries.
-          pt-BR: Entreguei painéis em Power BI e automações de fluxos operacionais para clientes de diversos segmentos.
+          pt-BR: Entreguei dashboards em Power BI e automações de fluxos para clientes de diversos segmentos.
 
   - id: scgas
     dates: [2023-09, 2024-07]
@@ -123,18 +124,18 @@ experience:
       - id: scgas-bi
         tracks: [civil, data]
         text:
-          en: Created Power BI dashboards to analyze the pipeline project portfolio.
-          pt-BR: Criei painéis no Power BI para analisar o portfólio de projetos de redes de gás.
+          en: Built Power BI dashboards to track the gas pipeline project portfolio.
+          pt-BR: Criei dashboards em Power BI para acompanhar a carteira de projetos de redes de gás.
       - id: scgas-bpmn
         tracks: [civil]
         text:
-          en: Mapped and optimized project management processes using BPMN (Bizagi).
-          pt-BR: Mapeei e otimizei processos de gestão de projetos com BPMN (Bizagi).
+          en: Mapped and optimized project management processes in BPMN (Bizagi).
+          pt-BR: Mapeei e otimizei processos de gestão de projetos em BPMN (Bizagi).
       - id: scgas-gis
         tracks: [civil, data]
         text:
-          en: Conducted geospatial and statistical studies with QGIS and Power BI, identifying potential customers.
-          pt-BR: Conduzi estudos geoespaciais e estatísticos com QGIS e Power BI para identificar potenciais clientes.
+          en: Ran geospatial and statistical studies (QGIS, Power BI) to identify potential customers.
+          pt-BR: Conduzi estudos geoespaciais e estatísticos (QGIS, Power BI) para identificar potenciais clientes.
 
   - id: dcampos
     dates: [2022-04, 2023-07]
@@ -151,25 +152,25 @@ experience:
       - id: dcampos-obras
         tracks: [civil]
         text:
-          en: Monitored 4 vertical construction projects (~12,000 m²), tracking schedule, quality, and quantities.
-          pt-BR: Acompanhei 4 obras verticais (~12.000 m²), controlando cronograma, qualidade e quantitativos.
+          en: Tracked schedule, quality, and quantities on 4 vertical projects (~12,000 m²).
+          pt-BR: Acompanhei prazo, qualidade e quantitativos de 4 obras verticais (~12.000 m²).
       - id: dcampos-planejamento
         tracks: [civil]
         text:
-          en: Developed physical schedules in MS Project and quantity controls using the Sienge ERP system.
-          pt-BR: Elaborei cronogramas físico-financeiros no MS Project e controles de quantitativos no ERP Sienge.
+          en: Built MS Project schedules and Sienge ERP quantity controls.
+          pt-BR: Elaborei cronogramas no MS Project e controles de quantitativos no Sienge ERP.
       - id: dcampos-qualidade
         tracks: [civil]
         text:
-          en: Created service manuals and verification checklists (FVS) to standardize quality.
-          pt-BR: Elaborei manuais de serviço e fichas de verificação de serviços (FVS) para padronizar a qualidade.
+          en: Wrote service manuals and verification checklists (FVS) to standardize quality.
+          pt-BR: Elaborei manuais de serviço e fichas de verificação (FVS) para padronizar a qualidade.
 
 projects:
   - id: regsys
     year: 2026
     context: ARESC
     name: RegSys
-    stack: [Python, Django, HTMX, Alpine.js, Tailwind CSS, PostgreSQL, Redis, Docker]
+    stack: [Python, Django, HTMX, Alpine.js, Tailwind CSS, PostgreSQL, Redis]
     tracks: [swe, data]
     links:
       - label:
@@ -177,15 +178,15 @@ projects:
           pt-BR: Portal Público
         url: https://ouvid.aresc.sc.gov.br/
     description:
-      en: Public-sector regulatory and ombudsman modular platform with a citizen portal, interdepartmental workflows, LGPD audit logging, and BI dashboards with PDF/CSV exports.
-      pt-BR: Plataforma modular pública de regulação e ouvidoria com portal do cidadão, fluxos intersetoriais, auditoria LGPD e dashboards de BI com exportações em PDF/CSV.
+      en: "Modular ombudsman and regulation platform: public citizen portal, interdepartmental workflows, LGPD audit trail, and BI dashboards with PDF/CSV export."
+      pt-BR: "Plataforma modular de ouvidoria e regulação: portal do cidadão, fluxos intersetoriais, trilha de auditoria LGPD e dashboards de BI com exportação em PDF/CSV."
 
   - id: rota-energetica
     year: 2026
     context: UNINTER
     name: Rota Energética
     stack: [React, TypeScript, Astro, Python, Polars, ECharts]
-    tracks: [swe, data, civil]
+    tracks: [swe, data]
     links:
       - label:
           en: GitHub
@@ -196,8 +197,40 @@ projects:
           pt-BR: Demo ao Vivo
         url: https://lucas-rollin.github.io/rota-energetica/
     description:
-      en: Interactive heavy-fleet TCO and emissions simulator in Brazil powered by a Python/Polars data pipeline and React/ECharts visualizations.
-      pt-BR: Simulador interativo de TCO e emissões para frotas pesadas no Brasil, com pipeline de dados em Python/Polars e visualizações em React e ECharts.
+      en: Interactive TCO and emissions simulator comparing diesel, CNG, biomethane, and electric heavy fleets in Brazil.
+      pt-BR: Simulador interativo de TCO e emissões que compara frotas pesadas a diesel, GNV, biometano e elétricas no Brasil.
+
+  - id: costplan
+    year: 2025
+    context: Freelance
+    name: Costplan
+    stack: [Python, Django, HTMX, Alpine.js, SQL]
+    tracks: [swe, civil]
+    links:
+      - label:
+          en: GitHub (Core)
+          pt-BR: GitHub (Core)
+        url: https://github.com/lucas-rollin/costplan-core
+    description:
+      en: Cost estimation web app for construction and gas distribution networks, with unit-price compositions and ABC curve analytics.
+      pt-BR: Aplicação web de orçamentação de obras e redes de gás, com composições de preços unitários e análise de curva ABC.
+
+  - id: gas-tariff-dashboard
+    year: 2025
+    context: ARESC
+    name:
+      en: Gas Tariff Regulatory Dashboard
+      pt-BR: Painel Regulatório de Tarifas de Gás
+    stack: [Power BI, DAX, Power Query]
+    tracks: [data, civil]
+    links:
+      - label:
+          en: Live Dashboard
+          pt-BR: Painel Público
+        url: https://aresc.sc.gov.br/conta-grafica-power-bi/
+    description:
+      en: Public dashboard tracking the gas price adjustment index (IRPGT) and the regulatory account balance (Res. 73/2016).
+      pt-BR: Painel público do Índice de Reajuste do Preço do Gás e Transporte (IRPGT) e da Conta Gráfica (Res. 73/2016).
 
   - id: django-htmx-nav
     year: 2026
@@ -215,70 +248,83 @@ projects:
           pt-BR: Docs e Benchmark
         url: https://lucas-rollin.github.io/django-htmx-nav/
     description:
-      en: Open-source library for declarative server-driven partial navigation, featuring a benchmark comparing 8 architectural approaches.
-      pt-BR: Biblioteca open-source para navegação parcial declarativa orientada pelo servidor, com benchmark comparativo de 8 arquiteturas.
+      en: Open-source library for declarative, server-driven partial navigation, with an interactive benchmark of 8 architectures. Used in production in RegSys.
+      pt-BR: Biblioteca open-source de navegação parcial declarativa orientada pelo servidor, com benchmark interativo de 8 arquiteturas. Usada em produção no RegSys.
+
+  - id: hardplan
+    year: 2024
+    context: Harvard CS50x
+    name: Hardplan
+    stack: [Python, Flask, SQL, JavaScript]
+    tracks: [civil]
+    links:
+      - label:
+          en: GitHub
+          pt-BR: GitHub
+        url: https://github.com/lucas-rollin/hardplan
+    description:
+      en: Construction scheduling web app implementing the Critical Path Method (CPM) and Line of Balance (LOB).
+      pt-BR: Aplicação web de planejamento de obras com Caminho Crítico (CPM) e Linha de Balanço (LOB).
+
+  - id: budgetpy
+    year: 2024
+    context: Harvard CS50P
+    name: Budgetpy
+    stack: [Python]
+    tracks: [civil]
+    links:
+      - label:
+          en: GitHub
+          pt-BR: GitHub
+        url: https://github.com/lucas-rollin/budgetpy
+    description:
+      en: Command-line tool that automates construction budgets from SINAPI reference tables.
+      pt-BR: Ferramenta de linha de comando que automatiza orçamentos de obras a partir das tabelas SINAPI.
+
+  - id: hardplan-erp
+    year: 2024
+    context: Harvard CS50 SQL
+    name: Hardplan ERP
+    stack: [SQL]
+    tracks: [data]
+    links:
+      - label:
+          en: GitHub
+          pt-BR: GitHub
+        url: https://github.com/lucas-rollin/hardplan-erp
+    description:
+      en: Relational database design for a construction ERP covering budgets, schedules, and resources.
+      pt-BR: Modelagem relacional de um ERP de obras cobrindo orçamentos, cronogramas e recursos.
 
   - id: docs-site
     year: 2026
     context: Open Source
     name: docs-site
     stack: [Python, JavaScript]
-    tracks: [swe]
+    tracks: []
     links:
       - label:
           en: GitHub
           pt-BR: GitHub
         url: https://github.com/lucas-rollin/docs-site
     description:
-      en: Open-source static documentation site generator compiling local folders into searchable web docs.
-      pt-BR: Gerador open-source de documentação estática que compila pastas locais em sites pesquisáveis.
+      en: Static documentation generator that compiles local folders into searchable web docs.
+      pt-BR: Gerador de documentação estática que compila pastas locais em sites pesquisáveis.
 
   - id: htmx-invaders
     year: 2026
     context: UNINTER
     name: HTMX Invaders
     stack: [Python, pygame-ce, WebAssembly]
-    tracks: [swe]
+    tracks: []
     links:
       - label:
           en: GitHub
           pt-BR: GitHub
         url: https://github.com/lucas-rollin/htmx-invaders
     description:
-      en: Browser arcade game built with Python and pygame-ce compiled to WebAssembly.
-      pt-BR: Jogo de navegador desenvolvido em Python com pygame-ce compilado para WebAssembly.
-
-  - id: gas-tariff-dashboard
-    year: 2025
-    context: ARESC
-    name:
-      en: Gas Tariff Regulatory Dashboard
-      pt-BR: Painel Regulatório de Tarifas de Gás
-    stack: [Power BI, DAX, Power Query]
-    tracks: [data, civil]
-    links:
-      - label:
-          en: Live Dashboard
-          pt-BR: Painel Público
-        url: https://aresc.sc.gov.br/conta-grafica-power-bi/
-    description:
-      en: Public ARESC Power BI dashboard tracking the Gas and Transport Price Adjustment Index (IRPGT) and regulatory account balance (Res. 73/2016).
-      pt-BR: Painel público da ARESC monitorando o Índice de Reajuste do Preço do Gás e Transporte (IRPGT) e a Conta Gráfica (Res. 73/2016).
-
-  - id: costplan
-    year: 2025
-    context: Freelance
-    name: Costplan
-    stack: [Python, Django, HTMX, Alpine.js, SQL]
-    tracks: [swe, civil]
-    links:
-      - label:
-          en: GitHub (Core)
-          pt-BR: GitHub (Core)
-        url: https://github.com/lucas-rollin/costplan-core
-    description:
-      en: Construction and gas network cost estimation web app featuring unit price compositions and ABC curve analytics.
-      pt-BR: Aplicação web de orçamentação de obras e redes de gás com composições de preços unitários e análise de curva ABC.
+      en: Browser arcade game running Python in the browser via WebAssembly.
+      pt-BR: Jogo de arcade que roda Python no navegador via WebAssembly.
 
   - id: mmo-theorycrafting
     year: 2025
@@ -287,75 +333,30 @@ projects:
       en: MMO Theorycrafting Sheets
       pt-BR: Planilhas de Theorycrafting para MMOs
     stack: [Google Sheets]
-    tracks: [data]
+    tracks: []
     links:
       - label:
           en: Details
           pt-BR: Detalhes
         url: https://lucas-rollin.github.io/projects/mmo-theorycrafting/
     description:
-      en: Analytical Google Sheets workbooks with weighted ranking models, heatmaps, and progression trackers for ESO and GW2.
-      pt-BR: Planilhas analíticas no Google Sheets com modelos de ranqueamento ponderado, mapas de calor e controle de progressão para ESO e GW2.
+      en: Google Sheets workbooks for ESO and GW2 with weighted ranking models, heatmaps, and progression trackers.
+      pt-BR: Planilhas no Google Sheets para ESO e GW2 com ranqueamento ponderado, mapas de calor e controle de progressão.
 
   - id: costplan-core
     year: 2024
     context: Harvard CS50 Web
     name: Costplan Core
     stack: [Python, Django, JavaScript, SQL]
-    tracks: [swe, civil]
+    tracks: []
     links:
       - label:
           en: GitHub
           pt-BR: GitHub
         url: https://github.com/lucas-rollin/costplan-core
     description:
-      en: Open-source civil construction cost estimation web app and CS50 Web capstone with unit price compositions.
-      pt-BR: Aplicação web open-source de orçamentação de obras e projeto final do CS50 Web com composições de preços unitários.
-
-  - id: hardplan-erp
-    year: 2024
-    context: Harvard CS50 SQL
-    name: Hardplan ERP
-    stack: [SQL]
-    tracks: [data, civil]
-    links:
-      - label:
-          en: GitHub
-          pt-BR: GitHub
-        url: https://github.com/lucas-rollin/hardplan-erp
-    description:
-      en: Relational database modeling for a civil construction ERP covering budgets, schedules, and resource control (CS50 SQL).
-      pt-BR: Modelagem de banco de dados relacional para ERP de construção civil cobrindo orçamentos, cronogramas e controle de recursos (CS50 SQL).
-
-  - id: budgetpy
-    year: 2024
-    context: Harvard CS50P
-    name: Budgetpy
-    stack: [Python]
-    tracks: [civil, data]
-    links:
-      - label:
-          en: GitHub
-          pt-BR: GitHub
-        url: https://github.com/lucas-rollin/budgetpy
-    description:
-      en: Command-line cost estimation tool automating construction budget calculations from SINAPI reference tables.
-      pt-BR: Ferramenta CLI para automação de orçamentos de construção civil a partir das tabelas de referência SINAPI.
-
-  - id: hardplan
-    year: 2024
-    context: Harvard CS50x
-    name: Hardplan
-    stack: [Python, Flask, SQL, JavaScript]
-    tracks: [civil, swe]
-    links:
-      - label:
-          en: GitHub
-          pt-BR: GitHub
-        url: https://github.com/lucas-rollin/hardplan
-    description:
-      en: Construction project scheduling web application implementing Critical Path Method (CPM) and Line of Balance (LOB) algorithms.
-      pt-BR: Aplicação web de planejamento de obras implementando algoritmos de Caminho Crítico (CPM) e Linha de Balanço (LOB).
+      en: Open-source construction cost estimation app with unit-price compositions; my CS50 Web capstone.
+      pt-BR: Aplicação open-source de orçamentação de obras com composições de preços unitários; meu projeto final do CS50 Web.
 
 education:
   - id: uninter-ads
@@ -451,8 +452,8 @@ skills:
       en: Frontend & Web
       pt-BR: Frontend e Web
     items:
-      en: React, TypeScript, JavaScript, HTML/CSS, Tailwind CSS, Astro, HTMX, Alpine.js.
-      pt-BR: React, TypeScript, JavaScript, HTML/CSS, Tailwind CSS, Astro, HTMX, Alpine.js.
+      en: React, TypeScript, JavaScript, HTML/CSS, Tailwind CSS, Astro, HTMX, Alpine.js
+      pt-BR: React, TypeScript, JavaScript, HTML/CSS, Tailwind CSS, Astro, HTMX, Alpine.js
 
   - id: backend-scripting
     tracks: [swe, data]
@@ -460,8 +461,8 @@ skills:
       en: Backend & Automation
       pt-BR: Backend e Automação
     items:
-      en: Python (Django/FastAPI), Node.js, SQL, Google Apps Script, Git, GitHub Actions.
-      pt-BR: Python (Django/FastAPI), Node.js, SQL, Google Apps Script, Git, GitHub Actions.
+      en: Python (Django/FastAPI), Node.js, SQL, Google Apps Script, Git, GitHub Actions
+      pt-BR: Python (Django/FastAPI), Node.js, SQL, Google Apps Script, Git, GitHub Actions
 
   - id: data-bi
     tracks: [swe, civil, data]
@@ -469,8 +470,8 @@ skills:
       en: Data & BI
       pt-BR: Dados e BI
     items:
-      en: Power BI (DAX, Power Query), Advanced Excel, Pandas, Polars, ECharts.
-      pt-BR: Power BI (DAX, Power Query), Excel Avançado, Pandas, Polars, ECharts.
+      en: Power BI (DAX, Power Query), Advanced Excel, Pandas, Polars, ECharts
+      pt-BR: Power BI (DAX, Power Query), Excel Avançado, Pandas, Polars, ECharts
 
   - id: eng-planning
     tracks: [civil]
@@ -478,8 +479,8 @@ skills:
       en: Engineering & Planning
       pt-BR: Engenharia e Planejamento
     items:
-      en: MS Project, Sienge ERP, Bizagi (BPMN), QGIS, AutoCAD.
-      pt-BR: MS Project, Sienge ERP, Bizagi (BPMN), QGIS, AutoCAD.
+      en: MS Project, Sienge ERP, Bizagi (BPMN), QGIS, AutoCAD
+      pt-BR: MS Project, Sienge ERP, Bizagi (BPMN), QGIS, AutoCAD
 
   - id: languages
     tracks: [swe, civil, data]
@@ -487,8 +488,8 @@ skills:
       en: Languages
       pt-BR: Idiomas
     items:
-      en: Fluent English (C2 – EF SET, 2022), Native Portuguese.
-      pt-BR: Inglês fluente (C2 – EF SET, 2022), Português nativo.
+      en: Fluent English (C2, EF SET 2022), Native Portuguese
+      pt-BR: Inglês fluente (C2, EF SET 2022), Português nativo
     links:
       - id: efset-c2
         year: 2022
