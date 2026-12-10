@@ -25,9 +25,9 @@ experience:
 
 projects:
   select:
-    - regsys
-    - costplan
     - hardplan
+    - gas-tariff-dashboard
+    - regsys
 
 education:
   select:

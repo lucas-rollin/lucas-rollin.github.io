@@ -1,23 +1,23 @@
 langs: [en, pt-BR]
 
 summary:
-  en: >
+  en: >-
     Full-stack developer and civil engineer (UFSC) with experience in public-sector
-    regulation, planning, and data analysis. Combine domain knowledge with
-    Python/TypeScript web development, Power BI, and process automation to turn
-    complex operational workflows into daily-use digital tools.
-  pt-BR: >
+    regulation, planning, and data analysis. I pair domain knowledge with
+    Python/TypeScript development, Power BI, and automation to turn complex
+    operational workflows into tools people use daily.
+  pt-BR: >-
     Desenvolvedor full-stack e engenheiro civil (UFSC) com experiência em regulação
-    de serviços públicos, planejamento e análise de dados. Combino conhecimento de
-    domínio com desenvolvimento web em Python/TypeScript, Power BI e automação de
-    processos para transformar fluxos operacionais complexos em ferramentas diárias.
+    de serviços públicos, planejamento e análise de dados. Uno conhecimento de
+    domínio a desenvolvimento em Python/TypeScript, Power BI e automação para
+    transformar fluxos operacionais complexos em ferramentas de uso diário.
 
 experience:
   select:
     - id: aresc
       bullets: [aresc-regsys, aresc-automation, aresc-bi]
     - id: freelance-dev
-      bullets: [freelance-webapp, freelance-sql, freelance-bi-auto]
+      bullets: [freelance-webapp, freelance-bi-auto]
     - id: scgas
       bullets: [scgas-bi, scgas-gis]
     - id: dcampos
@@ -27,6 +27,7 @@ projects:
   select:
     - regsys
     - rota-energetica
+    - gas-tariff-dashboard
 
 education:
   select:

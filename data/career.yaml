@@ -67,13 +67,13 @@ experience:
       - id: aresc-regsys
         tracks: [swe]
         text:
-          en: Co-built RegSys, the agency's modular web platform (2 developers) — architecture, Ombudsman module, CI/CD pipelines.
-          pt-BR: Co-desenvolvi o RegSys, plataforma web modular da agência (equipe de 2 devs) — arquitetura, módulo de Ouvidoria e pipelines de CI/CD.
+          en: Co-architected and built RegSys in a 2-dev team, the core Django/HTMX architecture, CI/CD, and full ownership of the Ombudsman module.
+          pt-BR: Co-arquitetei e desenvolvi o RegSys em dupla, a arquitetura core em Django/HTMX, CI/CD e domínio completo do módulo de Ouvidoria.
       - id: aresc-automation
         tracks: [swe, civil, data]
         text:
-          en: Automated data and operational routines (Python, Apps Script), cutting operational time by 40%.
-          pt-BR: Automatizei rotinas de dados e operacionais (Python, Apps Script), reduzindo o tempo operacional em 40%.
+          en: Automate data and operational routines (Python, Apps Script), cutting operational time by 40%.
+          pt-BR: Automatizo rotinas de dados e operacionais (Python, Apps Script), reduzindo o tempo operacional em 40%.
       - id: aresc-bi
         tracks: [civil, data]
         text:
@@ -92,17 +92,16 @@ experience:
     url: https://lucas-rollin.github.io/
     tracks: [swe, civil, data]
     highlights:
-      # The product itself (features, ABC curve, stack) lives in the costplan project.
       - id: freelance-webapp
         tracks: [swe, civil]
         text:
-          en: Built and shipped a cost estimation web app for construction budgets.
-          pt-BR: Desenvolvi e entreguei uma aplicação web de orçamento de obras.
+          en: Built and shipped a Django/HTMX budgeting app for gas-network tenders with automated PDF/XLSX export.
+          pt-BR: Desenvolvi aplicação Django/HTMX para orçamentos de redes de gás e licitações, com exportação PDF/XLSX.
       - id: freelance-sql
         tracks: [civil, data]
         text:
-          en: Modeled the SQL database behind cost inputs and unit-price compositions.
-          pt-BR: Modelei o banco de dados SQL de insumos e composições de custos.
+          en: Modeled relational SQL schemas for hierarchical WBS, supplier tax matrices, and ABC cost rollups.
+          pt-BR: Modelei bancos SQL para EAP hierárquica, matrizes tributárias de fornecedores e agregações de curva ABC.
       - id: freelance-bi-auto
         tracks: [swe, data]
         text:
@@ -170,7 +169,7 @@ projects:
     year: 2026
     context: ARESC
     name: RegSys
-    stack: [Python, Django, HTMX, Alpine.js, Tailwind CSS, PostgreSQL, Redis]
+    stack: [Python, Django, HTMX, Alpine.js, Tailwind CSS, PostgreSQL, Docker]
     tracks: [swe, data]
     links:
       - label:
@@ -178,8 +177,8 @@ projects:
           pt-BR: Portal Público
         url: https://ouvid.aresc.sc.gov.br/
     description:
-      en: "Modular ombudsman and regulation platform: public citizen portal, interdepartmental workflows, LGPD audit trail, and BI dashboards with PDF/CSV export."
-      pt-BR: "Plataforma modular de ouvidoria e regulação: portal do cidadão, fluxos intersetoriais, trilha de auditoria LGPD e dashboards de BI com exportação em PDF/CSV."
+      en: "Production regulatory platform (Ombudsman & Inspection): The ombudsman module has citizen portal, interdepartmental workflows, LGPD audit trail, and BI with PDF/CSV export."
+      pt-BR: "Plataforma de regulação (Ouvidoria e Fiscalização): O módulo de ouvidoria tem portal do cidadão, fluxos intersetoriais, trilha LGPD e dashboards de BI com exportação em PDF/CSV."
 
   - id: rota-energetica
     year: 2026
@@ -212,8 +211,8 @@ projects:
           pt-BR: GitHub (Core)
         url: https://github.com/lucas-rollin/costplan-core
     description:
-      en: Cost estimation web app for construction and gas distribution networks, with unit-price compositions and ABC curve analytics.
-      pt-BR: Aplicação web de orçamentação de obras e redes de gás, com composições de preços unitários e análise de curva ABC.
+      en: Gas-network tender budgeting app evolved from Costplan Core with parametric compositions, supplier tax matrices, BDI, ABC curve analytics, and PDF/XLSX export.
+      pt-BR: Orçamentação de redes de gás para licitações evoluído do Costplan Core with composições paramétricas, cotações/impostos, BDI, curva ABC e exportação PDF/XLSX.
 
   - id: gas-tariff-dashboard
     year: 2025
@@ -355,8 +354,8 @@ projects:
           pt-BR: GitHub
         url: https://github.com/lucas-rollin/costplan-core
     description:
-      en: Open-source construction cost estimation app with unit-price compositions; my CS50 Web capstone.
-      pt-BR: Aplicação open-source de orçamentação de obras com composições de preços unitários; meu projeto final do CS50 Web.
+      en: Open-source civil-construction budgeting app (CS50W capstone) with hierarchical CBS, compositions, BDI, and PDFs.
+      pt-BR: Aplicação open-source de orçamentação de obras civis (projeto final do CS50W) com EAP hierárquica, composições, BDI e PDF.
 
 education:
   - id: uninter-ads
