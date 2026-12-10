@@ -326,9 +326,9 @@
       none
     }
     if links != none [
-      - *#t(skill.category):* #t(items) | #links
+      - *#t(skill.category):* #t(items) | #links.
     ] else [
-      - *#t(skill.category):* #t(items)
+      - *#t(skill.category):* #t(items).
     ]
   }
 }

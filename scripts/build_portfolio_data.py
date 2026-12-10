@@ -3,8 +3,11 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
+import sys
+import time
 from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import urlparse
@@ -266,11 +269,17 @@ def build_certificates_archive(career: dict[str, Any], portfolio: dict[str, Any]
     }
 
 
-def main() -> int:
+WATCH_PATHS = (CAREER_PATH, PORTFOLIO_PATH)
+
+
+def build_all() -> tuple[int, int]:
+    """Compile all localized JSON datasets and return (written_count, total_count)."""
     career = load_yaml(CAREER_PATH)
     portfolio = load_yaml(PORTFOLIO_PATH)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
+    written = 0
+    total = 0
     for zola_lang, career_lang in LANG_MAP.items():
         datasets = {
             f"home.{zola_lang}.json": build_home(career, portfolio, career_lang),
@@ -278,10 +287,75 @@ def main() -> int:
             f"certificates.{zola_lang}.json": build_certificates_archive(career, portfolio, career_lang),
         }
         for filename, payload in datasets.items():
+            total += 1
             out_path = OUT_DIR / filename
-            out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            rendered = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+            if not out_path.is_file() or out_path.read_text(encoding="utf-8") != rendered:
+                out_path.write_text(rendered, encoding="utf-8")
+                written += 1
 
-    print(f"Generated {len(LANG_MAP) * 3} JSON dataset files in {OUT_DIR.relative_to(ROOT)}/.")
+    return written, total
+
+
+def snapshot_mtimes(paths: tuple[Path, ...]) -> dict[Path, tuple[int, int]] | None:
+    """Return mtime/size snapshot for all watched files, or None if any is mid-save."""
+    snap: dict[Path, tuple[int, int]] = {}
+    for path in paths:
+        try:
+            st = path.stat()
+        except FileNotFoundError:
+            return None
+        snap[path] = (st.st_mtime_ns, st.st_size)
+    return snap
+
+
+def watch_loop(interval: float = 0.5) -> int:
+    """Watch canonical YAML files and regenerate JSON datasets on change."""
+    last_snap = snapshot_mtimes(WATCH_PATHS)
+    try:
+        written, total = build_all()
+        print(f"[watch:data] Ready ({written}/{total} updated in {OUT_DIR.relative_to(ROOT)}/).", flush=True)
+    except Exception as exc:
+        print(f"[watch:data] Build failed: {exc}", file=sys.stderr, flush=True)
+
+    print(f"[watch:data] Watching {', '.join(str(p.relative_to(ROOT)) for p in WATCH_PATHS)}...", flush=True)
+    try:
+        while True:
+            time.sleep(interval)
+            snap = snapshot_mtimes(WATCH_PATHS)
+            if snap is None or snap == last_snap:
+                continue
+            last_snap = snap
+            try:
+                written, total = build_all()
+                print(
+                    f"[watch:data] Rebuilt ({written}/{total} updated in {OUT_DIR.relative_to(ROOT)}/).",
+                    flush=True,
+                )
+            except Exception as exc:
+                print(f"[watch:data] Build failed: {exc}", file=sys.stderr, flush=True)
+    except KeyboardInterrupt:
+        return 0
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """Parse CLI arguments."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--watch",
+        action="store_true",
+        help="Watch data/career.yaml and data/portfolio.yaml and regenerate JSON on change.",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    if args.watch:
+        return watch_loop()
+
+    _, total = build_all()
+    print(f"Generated {total} JSON dataset files in {OUT_DIR.relative_to(ROOT)}/.")
     return 0
 
 

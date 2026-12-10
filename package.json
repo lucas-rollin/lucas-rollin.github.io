@@ -3,16 +3,13 @@
     "alpinejs": "^3.17.6"
   },
   "scripts": {
-    "cv": "uv run python scripts/cv.py",
     "build:data": "uv run python scripts/build_portfolio_data.py",
     "build:pdf": "uv run python scripts/cv.py public",
     "build:css": "npx @tailwindcss/cli -i ./static/css/input.css -o ./static/css/output.css --minify",
     "build:js": "esbuild ./static/js/entry.js --bundle --minify --outfile=static/js/data.min.js",
-    "build:site": "npm run build:data && npm run build:pdf && npm run build:css && npm run build:js && zola build",
-    "watch:css": "npx @tailwindcss/cli -i ./static/css/input.css -o ./static/css/output.css --watch",
-    "watch:js": "esbuild ./static/js/entry.js --bundle --outfile=static/js/data.min.js --watch",
-    "watch": "npm run build:data && npm run build:pdf && (npm run watch:css & npm run watch:js & zola serve)",
-    "check": "uv run python scripts/cv.py text-check && npx biome check . && uv run djlint --lint --check . && uv run mdformat --check content/ && npm run build:site"
+    "build": "npm run build:data && npm run build:pdf && npm run build:css && npm run build:js && zola build",
+    "watch": "uv run python scripts/dev.py",
+    "check": "uv run python scripts/cv.py text-check && npx biome check . && uv run djlint --lint --check . && uv run mdformat --check content/ && npm run build"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

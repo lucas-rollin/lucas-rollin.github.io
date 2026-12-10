@@ -21,9 +21,10 @@ experience:
 
 projects:
   select:
-    - django-htmx-nav
+    - regsys
     - rota-energetica
-    - docs-site
+    - costplan
+    - django-htmx-nav
 
 education:
   select:

@@ -16,19 +16,19 @@ about_paragraphs:
 experience:
   - id: aresc
     description:
-      en: Lead the Ombudsman module of a modular web app for a utilities regulator, and automate data routines that cut operational time by 40%. Also build Power BI dashboards for regulatory indicators.
-      pt-BR: Lidero o módulo de Ouvidoria de uma aplicação web modular para uma agência reguladora e automatizo rotinas de dados, reduzindo o tempo operacional em 40%. Também desenvolvo dashboards em Power BI.
+      en: Co-architected RegSys (below) in a 2-dev team, owning the Ombudsman module and CI/CD. Also automate data routines (-40% operational time) and build Power BI regulatory dashboards.
+      pt-BR: Co-arquitetei o RegSys (abaixo) em dupla, liderando o módulo de Ouvidoria e o CI/CD. Também automatizo rotinas de dados (-40% de tempo operacional) e crio dashboards em Power BI.
     tags: [Python, Django, HTMX, Alpine.js, Tailwind CSS, Power BI, Apps Script]
 
   - id: freelance-dev
     title:
       en: Full-Stack Developer & Cost Estimator · Freelance
-      pt-BR: Desenvolvedor Full-Stack e Orçamentista | Freelance
+      pt-BR: Desenvolvedor Full-Stack e Orçamentista · Freelance
     description:
-      en: Built Costplan, a cost estimation app for civil engineering, and delivered dashboards and automations for clients across industries.
-      pt-BR: Desenvolvi o Costplan, aplicação de orçamento para engenharia civil, e entreguei dashboards e automações para clientes de diversos segmentos.
+      en: Built Costplan for gas-network tender budgeting, and delivered Power BI dashboards and workflow automations for clients across industries.
+      pt-BR: Desenvolvi o Costplan para orçamentos de redes de gás em licitações e entreguei dashboards em Power BI e automações para diversos segmentos.
     tags:
-      en: [Python, Django, HTMX, Alpine.js, SQL, Cost Estimation]
+      en: [Python, Django, HTMX, Alpine.js, SQL, Power BI, Cost Estimation]
       pt-BR: [Python, Django, HTMX, Alpine.js, SQL, Power BI, Orçamento]
 
   - id: scgas
@@ -41,7 +41,7 @@ experience:
 
   - id: dcampos
     description:
-      en: Tracked schedule, quality and quantities on 4 vertical projects (~12,000 m²), with MS Project schedules, Sienge ERP control and quality checklists (FVS).
+      en: Tracked schedule, quality, and quantities on 4 vertical projects (~12,000 m²) with MS Project schedules, Sienge ERP control, and quality checklists (FVS).
       pt-BR: Acompanhei prazo, qualidade e quantitativos de 4 obras verticais (~12.000 m²), com cronogramas no MS Project, controle no Sienge e fichas de verificação (FVS).
     tags:
       en: [MS Project, Advanced Excel, Sienge ERP, AutoCAD, Quality Management]
@@ -49,10 +49,32 @@ experience:
 
 projects:
   featured:
+    - id: regsys
+      description:
+        en: "Modular ombudsman and inspection platform in production at ARESC, split across public and staff domains. I owned the ombudsman module: citizen portal, interdepartmental workflows, LGPD audit logging, and ECharts BI dashboards with PDF/CSV exports."
+        pt-BR: "Plataforma modular de ouvidoria e fiscalização em produção na ARESC, separada em domínios público e interno. Conduzi o módulo de ouvidoria: portal do cidadão, tramitação intersetorial, auditoria LGPD e dashboards em ECharts com exportação PDF/CSV."
+      media:
+        - type: image
+          src: /img/projects/regsys-dashboard.png
+          alt:
+            en: RegSys staff workspace and BI reporting dashboard displaying ECharts metrics.
+            pt-BR: Painel operacional e de BI do RegSys exibindo indicadores em ECharts.
+          caption:
+            en: Staff workspace with interdepartmental routing and live BI dashboards
+            pt-BR: Painel da equipe com tramitação intersetorial e dashboards de BI
+        - type: image
+          src: /img/projects/regsys-portal.png
+          alt:
+            en: RegSys public ombudsman portal showing the submission interface and protocol lookup.
+            pt-BR: Portal público da ouvidoria no RegSys exibindo a interface de registro de manifestações e consulta por protocolo.
+          caption:
+            en: Public Citizen Portal for submitting and tracking ombudsman requests
+            pt-BR: Portal do Cidadão para registro e acompanhamento de manifestações
+
     - id: rota-energetica
       description:
-        en: Interactive heavy-fleet energy transition simulator comparing diesel, CNG, biomethane, and electric Total Cost of Ownership (TCO) and emissions in Brazil, powered by a Python/Polars data pipeline and React/ECharts visualizations.
-        pt-BR: Simulador interativo de transição energética para frotas pesadas no Brasil, comparando Custo Total de Propriedade (TCO) e emissões entre diesel, GNV, biometano e elétrico, com pipeline de dados em Python/Polars e visualizações em React e ECharts.
+        en: Interactive simulator for the heavy-fleet energy transition in Brazil. Compares the Total Cost of Ownership (TCO) and emissions of diesel, CNG, biomethane, and electric trucks, with a Python/Polars data pipeline feeding React/ECharts visualizations on a static Astro site.
+        pt-BR: Simulador interativo da transição energética de frotas pesadas no Brasil. Compara o Custo Total de Propriedade (TCO) e as emissões de caminhões a diesel, GNV, biometano e elétricos, com pipeline de dados em Python/Polars alimentando visualizações em React/ECharts em um site estático Astro.
       media:
         - type: image
           src: /img/projects/rota-energetica.png
@@ -63,10 +85,24 @@ projects:
             en: 5-year TCO simulator with interactive parameter sliders and KPI cards
             pt-BR: Simulador de TCO em 5 anos com controles interativos e cartões de KPIs
 
+    - id: gas-tariff-dashboard
+      description:
+        en: Public Power BI dashboard built for ARESC to track the Gas and Transport Price Adjustment Index (IRPGT) and the regulatory account balance under Resolution 73/2016.
+        pt-BR: Painel público em Power BI criado para a ARESC acompanhar o Índice de Reajuste do Preço do Gás e do Transporte (IRPGT) e o saldo da conta gráfica conforme a Resolução nº 73/2016.
+      media:
+        - type: image
+          src: /img/projects/conta-grafica.png
+          alt:
+            en: Power BI dashboard displaying IRPGT trends, regulatory account balance, and related indicators.
+            pt-BR: Painel Power BI com a evolução do IRPGT, o saldo da conta gráfica e indicadores relacionados.
+          caption:
+            en: Public dashboard for monitoring the IRPGT and regulatory account balance
+            pt-BR: Painel público de acompanhamento do IRPGT e do saldo da conta gráfica
+
     - id: django-htmx-nav
       description:
-        en: A Django + HTMX navigation library for declarative, server-driven partial updates, with an interactive benchmark comparing 8 architectural approaches and a comprehensive guide to HTMX navigation patterns.
-        pt-BR: Uma biblioteca de navegação para Django + HTMX que permite atualizações parciais declarativas e orientadas pelo servidor, com um benchmark interativo comparando 8 abordagens arquiteturais e um guia completo sobre padrões de navegação com HTMX.
+        en: Open-source library for declarative, server-driven partial navigation for HTMX and Django, with a benchmark of 8 architectures. Used in production in RegSys.
+        pt-BR: Biblioteca open-source de navegação parcial declarativa orientada pelo servidor para HTMX e Django, com benchmark de 8 arquiteturas. Usada em produção no RegSys.
       tags: [Python, Django, HTMX, Alpine.js, CI/CD]
       media:
         - type: image
@@ -78,57 +114,16 @@ projects:
             en: A Python library for seamless server-driven navigation with Django and HTMX
             pt-BR: Biblioteca Python para navegação fluida orientada ao servidor com Django e HTMX
 
-    - id: gas-tariff-dashboard
-      title:
-        en: Gas Tariff Regulatory Dashboard
-        pt-BR: Dashboard da Conta Gráfica do Gás
-      description:
-        en: Developed a public Power BI dashboard for ARESC to track the Gas and Transport Price Adjustment Index (IRPGT) and the regulatory account balance under Resolution 73/2016.
-        pt-BR: Painel público em Power BI para a ARESC acompanhar o Índice de Reajuste do Preço do Gás e do Transporte (IRPGT) e o saldo da conta gráfica, conforme a Resolução nº 73/2016.
-      tags:
-        en: [Power BI, DAX, Power Query, Public Regulation]
-        pt-BR: [Power BI, DAX, Power Query, Setor Público]
-      media:
-        - type: image
-          src: /img/projects/conta-grafica.png
-          alt:
-            en: Power BI dashboard displaying IRPGT trends, regulatory account balance, and related indicators.
-            pt-BR: Painel Power BI com a evolução do IRPGT, o saldo da conta gráfica e indicadores relacionados.
-          caption:
-            en: Public dashboard for monitoring the IRPGT and regulatory account balance
-            pt-BR: Painel público de acompanhamento do IRPGT e do saldo da conta gráfica
-
-    - id: costplan
-      description:
-        en: Freelance cost estimation platform for gas distribution networks, grown from my CS50W capstone. The link points to the open-source foundation. Rebuilt with HTMX and Alpine.js after learning the limits of a vanilla-JS SPA in the capstone.
-        pt-BR: Plataforma de estimativa de custos freelance para redes de distribuição de gás, desenvolvida a partir do meu projeto final do CS50W. O link direciona para a base em código aberto. Reconstruída com HTMX e Alpine.js após entender os limites de uma SPA em JavaScript puro no projeto final.
-      tags:
-        en: [Python, Django, HTMX, Alpine.js, SQL, Cost Estimation]
-        pt-BR: [Python, Django, HTMX, Alpine.js, SQL, SCSS, Orçamento]
-      media:
-        - type: image
-          src: /img/projects/costplan-dashboard.png
-          alt:
-            en: Costplan Dashboard interface showcasing ABC curve and aggregation charts.
-            pt-BR: Interface do painel do Costplan exibindo curva ABC e gráficos de agregação.
-          caption:
-            en: Costplan production app dashboard
-            pt-BR: Painel do aplicativo Costplan em produção
-        - type: image
-          src: /img/projects/costplan-core.png
-          alt:
-            en: Costplan Core application interface showcasing unit price spreadsheets and construction cost tables.
-            pt-BR: Interface da aplicação Costplan Core exibindo planilhas de preços unitários e tabelas de custos de construção.
-          caption:
-            en: Costplan Core, the open-source CS50W capstone
-            pt-BR: Costplan Core, o projeto final em código aberto do CS50W
-
   archive:
+    - id: regsys
+      description:
+        en: Public-sector ombudsman and inspection platform
+        pt-BR: Plataforma pública de ouvidoria e fiscalização
+
     - id: rota-energetica
       description:
-        en: Heavy fleet energy transition simulator
-        pt-BR: Simulador de transição energética na Frota Pesada
-      tags: [Astro, TypeScript, React, Python, Polars]
+        en: Heavy-fleet energy transition simulator
+        pt-BR: Simulador de transição energética para frotas pesadas
 
     - id: django-htmx-nav
       description:
@@ -137,7 +132,7 @@ projects:
 
     - id: docs-site
       description:
-        en: Generator of static documentation from a folder
+        en: Static documentation generator for local folders
         pt-BR: Gerador de documentação estática a partir de pastas
 
     - id: htmx-invaders
@@ -146,23 +141,17 @@ projects:
         pt-BR: Jogo de navegador onde o HTMX defende a web do JS
 
     - id: gas-tariff-dashboard
-      title:
-        en: Gas Tariff Regulatory Dashboard
-        pt-BR: Dashboard da Conta Gráfica do Gás
       description:
         en: Dashboard for IRPGT and regulatory account balance
         pt-BR: Painel do IRPGT e saldo da conta gráfica
 
     - id: costplan
       description:
-        en: Cost estimation for gas distribution networks
-        pt-BR: Orçamento de redes de distribuição de gás
+        en: Gas-network budgeting for tenders and bidding
+        pt-BR: Orçamento de redes de gás para licitações
       url: ""
 
     - id: mmo-theorycrafting
-      title:
-        en: MMO Theorycrafting Sheets
-        pt-BR: Planilhas de Theorycrafting de MMO
       description:
         en: Data-driven ESO and GW2 theorycrafting
         pt-BR: Teorização de ESO e GW2 baseada em dados
@@ -181,7 +170,7 @@ projects:
 
     - id: hardplan-erp
       description:
-        en: Data modeling of a civil construction ERP
+        en: Data modeling for a construction ERP
         pt-BR: Modelagem de banco de dados para ERP de obras
 
     - id: budgetpy
@@ -191,7 +180,7 @@ projects:
 
     - id: hardplan
       description:
-        en: Construction project scheduling in CPM and LOB
+        en: Construction scheduling with CPM and LOB
         pt-BR: Planejamento de obras com algoritmos CPM e LOB
 
 education:
@@ -210,7 +199,7 @@ education:
         en: CS50 — Computer Science Courses
         pt-BR: CS50 — Cursos em Ciência de Computação
       description:
-        en: "5 concluded certifications: CS50x, CS50 Python, CS50 SQL, CS50 Web and CS50 AI."
+        en: "5 completed certifications: CS50x, CS50 Python, CS50 SQL, CS50 Web, CS50 AI."
         pt-BR: "5 certificações concluídas: CS50x, CS50 Python, CS50 SQL, CS50 Web e CS50 AI."
       logo: /img/education/harvard.png
 
@@ -230,8 +219,8 @@ certificates:
     - id: cs50-ai
       title: CS50 AI
       tags:
-        en: [Machine Learning, Algorithms, Python]
-        pt-BR: [Inteligência Artificial, Python]
+        en: [Artificial Intelligence, Machine Learning, Python]
+        pt-BR: [Inteligência Artificial, Aprendizado de Máquina, Python]
 
     - id: cs50-py
       title: CS50 Python
@@ -272,7 +261,7 @@ certificates:
     - id: efset-c2
       title:
         en: English Proficiency (C2)
-        pt-BR: Proficiência Inglês (C2)
+        pt-BR: Proficiência em Inglês (C2)
       tags:
         en: [English, CEFR C2]
-        pt-BR: [Inglês]
+        pt-BR: [Inglês, CEFR C2]
