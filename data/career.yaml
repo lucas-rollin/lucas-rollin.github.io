@@ -105,8 +105,8 @@ experience:
       - id: freelance-bi-auto
         tracks: [swe, data]
         text:
-          en: Delivered Power BI dashboards and workflow automations for clients across industries.
-          pt-BR: Entreguei dashboards em Power BI e automações de fluxos para clientes de diversos segmentos.
+          en: Built a Power BI sales dashboard tracking agricultural product sales for a client.
+          pt-BR: Criei um dashboard em Power BI para acompanhar vendas de produtos agrícolas de um cliente.
 
   - id: scgas
     dates: [2023-09, 2024-07]
