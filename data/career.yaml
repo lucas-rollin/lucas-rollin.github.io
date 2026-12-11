@@ -55,11 +55,11 @@ experience:
   - id: aresc
     dates: [2024-12, present]
     role:
-      en: Civil Engineer
-      pt-BR: Engenheiro Civil
+      en: Administrative Support II
+      pt-BR: Apoio Administrativo II
     company:
-      en: ARESC – Public Services Regulatory Agency of SC
-      pt-BR: ARESC – Agência de Regulação de Serviços Públicos de SC
+      en: ARESC – Regulatory Agency (Contractor)
+      pt-BR: ARESC – Agência Reguladora (Terceirizado)
     short_company: ARESC
     url: https://www.aresc.sc.gov.br/
     tracks: [swe, civil, data]
@@ -69,16 +69,21 @@ experience:
         text:
           en: Co-architected and built RegSys in a 2-dev team, the core Django/HTMX architecture, CI/CD, and full ownership of the Ombudsman module.
           pt-BR: Co-arquitetei e desenvolvi o RegSys em dupla, a arquitetura core em Django/HTMX, CI/CD e domínio completo do módulo de Ouvidoria.
-      - id: aresc-automation
+      - id: aresc-inspection-auto
         tracks: [swe, civil, data]
         text:
-          en: Automate data and operational routines (Python, Apps Script), cutting operational time by 40%.
-          pt-BR: Automatizo rotinas de dados e operacionais (Python, Apps Script), reduzindo o tempo operacional em 40%.
+          en: Automated natural gas inspection reports in Apps Script, cutting writing time by 40%.
+          pt-BR: Automatizei relatórios de fiscalização de gás com Apps Script (-40% no tempo de redação).
+      - id: aresc-data-sync
+        tracks: [swe, data]
+        text:
+          en: Co-built a Python desktop sync tool pushing operational data via Apps Script webhooks to live Google Sheets dashboards.
+          pt-BR: Co-desenvolvi integrador desktop em Python que envia dados via webhooks em Apps Script para dashboards no Google Sheets.
       - id: aresc-bi
         tracks: [civil, data]
         text:
-          en: Build regulatory indicator dashboards in Power BI and Google Sheets.
-          pt-BR: Construo dashboards de indicadores regulatórios em Power BI e Google Sheets.
+          en: Built public and internal gas-sector regulatory dashboards in Power BI (DAX) and Google Sheets.
+          pt-BR: Criei dashboards públicos e internos do setor de gás em Power BI (DAX) e Google Sheets.
 
   - id: freelance-dev
     dates: [2024-11, 2026-02]

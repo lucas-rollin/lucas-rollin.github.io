@@ -15,7 +15,7 @@ summary:
 experience:
   select:
     - id: aresc
-      bullets: [aresc-regsys, aresc-automation]
+      bullets: [aresc-regsys, aresc-inspection-auto, aresc-data-sync]
     - id: freelance-dev
       bullets: [freelance-webapp, freelance-sql]
 

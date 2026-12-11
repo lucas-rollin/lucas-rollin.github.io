@@ -25,7 +25,7 @@ TYPST_SRC = CV_DIR / "src" / "cv.typ"
 FONTS_DIR = CV_DIR / "fonts"
 
 EXPECTED_TYPST = "0.15.1"
-PT_ACCENT_RE = re.compile(r"Engenheiro Civil|Experiência|Competências Técnicas|Formação Acadêmica")
+PT_ACCENT_RE = re.compile(r"Engenheiro Civil|Experiência|Competências Técnicas|Formação Acadêmica", re.IGNORECASE)
 
 
 def load_yaml(path: Path) -> Any:
