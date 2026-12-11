@@ -15,7 +15,7 @@ summary:
 experience:
   select:
     - id: aresc
-      bullets: [aresc-regsys, aresc-inspection-auto, aresc-bi]
+      bullets: [aresc-regsys, aresc-inspection-auto, aresc-data-sync, aresc-bi]
     - id: freelance-dev
       bullets: [freelance-webapp, freelance-bi-auto]
     - id: scgas

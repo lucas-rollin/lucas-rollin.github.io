@@ -60,7 +60,9 @@ experience:
     company:
       en: ARESC – Regulatory Agency (Contractor)
       pt-BR: ARESC – Agência Reguladora (Terceirizado)
-    short_company: ARESC
+    short_company:
+      en: ARESC (Contractor)
+      pt-BR: ARESC (Terceirizado)
     url: https://www.aresc.sc.gov.br/
     tracks: [swe, civil, data]
     highlights:
@@ -73,7 +75,7 @@ experience:
         tracks: [swe, civil, data]
         text:
           en: Automated natural gas inspection reports in Apps Script, cutting writing time by 40%.
-          pt-BR: Automatizei relatórios de fiscalização de gás com Apps Script (-40% no tempo de redação).
+          pt-BR: Automatizei relatórios de fiscalização de gás com Apps Script, reduzindo em 40% o tempo de redação.
       - id: aresc-data-sync
         tracks: [swe, data]
         text:
@@ -82,8 +84,8 @@ experience:
       - id: aresc-bi
         tracks: [civil, data]
         text:
-          en: Built public and internal gas-sector regulatory dashboards in Power BI (DAX) and Google Sheets.
-          pt-BR: Criei dashboards públicos e internos do setor de gás em Power BI (DAX) e Google Sheets.
+          en: Built public and internal gas-sector regulatory dashboards in Power BI and Google Sheets.
+          pt-BR: Criei dashboards públicos e internos do setor de gás em Power BI e Google Sheets.
 
   - id: freelance-dev
     dates: [2024-11, 2026-02]
@@ -168,6 +170,28 @@ experience:
         text:
           en: Wrote service manuals and verification checklists (FVS) to standardize quality.
           pt-BR: Elaborei manuais de serviço e fichas de verificação (FVS) para padronizar a qualidade.
+
+  - id: freelance-gaming
+    dates: [2021-11, 2022-03]
+    role:
+      en: Game Data Analyst & Strategist (Freelancer)
+      pt-BR: Analista de Dados e Estrategista de Jogos (Freelancer)
+    company:
+      en: Self-employed
+      pt-BR: Autônomo
+    short_company: Freelance
+    tracks: []
+    highlights:
+      - id: ik-theorycraft
+        tracks: []
+        text:
+          en: Pioneered early-meta theorycrafting for a competitive strategy game, running controlled experiments and spreadsheet models to reverse-engineer damage formulas.
+          pt-BR: Fui pioneiro no theorycrafting em um jogo de estratégia, conduzindo experimentos controlados e planilhas para mapear fórmulas de dano.
+      - id: ik-community
+        tracks: []
+        text:
+          en: Built a Discord community and strategy guides around those findings, providing donation-supported advising to international players.
+          pt-BR: Criei comunidade no Discord e guias estratégicos com base nos estudos, oferecendo consultoria via doações a jogadores internacionais.
 
 projects:
   - id: regsys
