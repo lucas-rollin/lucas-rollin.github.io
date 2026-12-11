@@ -155,21 +155,23 @@ experience:
     url: https://www.dacampos.com.br/
     tracks: [civil]
     highlights:
+      # Civil Engineering Intern (2022-04 – 2023-05): dcampos-obras, dcampos-qualidade
       - id: dcampos-obras
         tracks: [civil]
         text:
-          en: Tracked schedule, quality, and quantities on 4 vertical projects (~12,000 m²).
-          pt-BR: Acompanhei prazo, qualidade e quantitativos de 4 obras verticais (~12.000 m²).
-      - id: dcampos-planejamento
-        tracks: [civil]
-        text:
-          en: Built MS Project schedules and Sienge ERP quantity controls.
-          pt-BR: Elaborei cronogramas no MS Project e controles de quantitativos no Sienge ERP.
+          en: Tracked quality, quantities, and Sienge ERP controls on 4 vertical projects (~12,000 m²).
+          pt-BR: Acompanhei qualidade, quantitativos e compras no Sienge ERP em 4 obras (~12.000 m²).
       - id: dcampos-qualidade
         tracks: [civil]
         text:
           en: Wrote service manuals and verification checklists (FVS) to standardize quality.
           pt-BR: Elaborei manuais de serviço e fichas de verificação (FVS) para padronizar a qualidade.
+      # Construction Planning Intern (2023-05 – 2023-07): dcampos-planejamento
+      - id: dcampos-planejamento
+        tracks: [civil]
+        text:
+          en: Built MS Project schedules using spreadsheet-based productivity and resource compositions.
+          pt-BR: Elaborei cronogramas no MS Project com base em planilhas de composição de produtividade e recursos.
 
   - id: freelance-gaming
     dates: [2021-11, 2022-03]
