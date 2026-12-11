@@ -25,8 +25,8 @@ experience:
       en: Full-Stack Developer & Cost Estimator · Freelance
       pt-BR: Desenvolvedor Full-Stack e Orçamentista · Freelance
     description:
-      en: Built Costplan for gas-network tender budgeting, and delivered Power BI dashboards and workflow automations for clients across industries.
-      pt-BR: Desenvolvi o Costplan para orçamentos de redes de gás em licitações e entreguei dashboards em Power BI e automações para diversos segmentos.
+      en: Built Costplan for gas-network tender budgeting with relational SQL cost modeling, and delivered a Power BI sales dashboard for agricultural products.
+      pt-BR: Desenvolvi o Costplan para orçamentos de redes de gás em licitações com modelagem SQL de custos, e entreguei um dashboard em Power BI de vendas de produtos agrícolas.
     tags:
       en: [Python, Django, HTMX, Alpine.js, SQL, Power BI, Cost Estimation]
       pt-BR: [Python, Django, HTMX, Alpine.js, SQL, Power BI, Orçamento]
