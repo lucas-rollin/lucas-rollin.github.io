@@ -25,9 +25,9 @@
           <tr>
             <th class="w-16">{{ trans(key="year", lang=lang) }}</th>
             <th>{{ col_title }}</th>
-            <th class="hidden md:table-cell">{{ col_context }}</th>
-            <th class="hidden lg:table-cell">{{ col_tags }}</th>
-            <th class="hidden sm:table-cell">Link</th>
+            <th class="hidden md:table-cell whitespace-nowrap">{{ col_context }}</th>
+            <th class="hidden lg:table-cell lg:w-72 xl:w-96">{{ col_tags }}</th>
+            <th class="hidden sm:table-cell whitespace-nowrap">Link</th>
           </tr>
         </thead>
         <tbody>
@@ -48,13 +48,13 @@
                     {{ <ui.link_with_arrow url={item.url} text={item.title} arrow_direction={arrow} transition="text_color" target={link_target} size="sm" translate="0.5" /> }}
                   </span>
                   {% if item.description %}
-                    <p class="text-xs sm:text-sm font-normal text-base-content/70 leading-snug max-w-md">{{ item.description }}</p>
+                    <p class="text-xs sm:text-sm font-normal text-base-content/70 leading-snug">{{ item.description }}</p>
                   {% endif %}
                 {% else %}
                   <div class="space-y-0.5">
                     <span>{{ item.title }}</span>
                     {% if item.description %}
-                      <p class="text-xs sm:text-sm font-normal text-base-content/70 leading-snug max-w-md">{{ item.description }}</p>
+                      <p class="text-xs sm:text-sm font-normal text-base-content/70 leading-snug">{{ item.description }}</p>
                     {% endif %}
                   </div>
                 {% endif %}
@@ -64,7 +64,7 @@
               </td>
               <td class="hidden md:table-cell text-base-content/90 font-medium">{{ item.context }}</td>
               <td class="hidden lg:table-cell">
-                <div class="flex flex-wrap gap-1.5">
+                <div class="flex flex-wrap gap-1.5 lg:max-w-72 xl:max-w-96">
                   {% for tag in item.tags %}
                     <span class="badge badge-primary badge-soft badge-sm font-medium">{{ tag }}</span>
                   {% endfor %}
