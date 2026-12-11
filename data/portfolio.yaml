@@ -16,8 +16,8 @@ about_paragraphs:
 experience:
   - id: aresc
     description:
-      en: Co-architected RegSys (below) in a 2-dev team, owning the Ombudsman module and CI/CD. Also automate data routines (-40% operational time) and build Power BI regulatory dashboards.
-      pt-BR: Co-arquitetei o RegSys (abaixo) em dupla, liderando o módulo de Ouvidoria e o CI/CD. Também automatizo rotinas de dados (-40% de tempo operacional) e crio dashboards em Power BI.
+      en: Co-architected RegSys (below) in a 2-dev team, owning the Ombudsman module and CI/CD. Also automated natural gas inspection reports (-40% writing time) and built Power BI regulatory dashboards.
+      pt-BR: Co-arquitetei o RegSys (abaixo) em dupla, liderando o módulo de Ouvidoria e o CI/CD. Também automatizei relatórios de fiscalização de gás (-40% no tempo de redação) e criei dashboards regulatórios em Power BI.
     tags: [Python, Django, HTMX, Alpine.js, Tailwind CSS, Power BI, Apps Script]
 
   - id: freelance-dev

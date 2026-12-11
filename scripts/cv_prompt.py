@@ -90,7 +90,7 @@ langs: [{lang}]
 experience:
   select:
     - id: aresc
-      bullets: [aresc-regsys, aresc-automation]
+      bullets: [aresc-regsys, aresc-inspection-auto]
     - id: freelance-dev
       bullets: [freelance-webapp, freelance-sql]
 projects:
