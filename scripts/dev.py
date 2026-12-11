@@ -59,11 +59,12 @@ def main(argv: list[str] | None = None) -> int:
     commands: list[tuple[str, list[str]]] = [
         (
             "watch:css",
-            [tailwind_bin, "-i", "./static/css/input.css", "-o", "./static/css/output.css", "--watch"],
+            # --poll avoids inotify exhaustion/deadlocks with zola serve; always/forever ignore closed stdin.
+            [tailwind_bin, "-i", "./static/css/input.css", "-o", "./static/css/output.css", "--watch=always", "--poll"],
         ),
         (
             "watch:js",
-            [esbuild_bin, "./static/js/entry.js", "--bundle", "--outfile=static/js/data.min.js", "--watch"],
+            [esbuild_bin, "./static/js/entry.js", "--bundle", "--outfile=static/js/data.min.js", "--watch=forever"],
         ),
         (
             "watch:data",
