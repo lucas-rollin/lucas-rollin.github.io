@@ -100,9 +100,6 @@ experience:
     company:
       en: Freelance
       pt-BR: Autônomo
-    short_company:
-      en: Freelance
-      pt-BR: Autônomo
     url: https://lucas-rollin.github.io/
     tracks: [swe, civil, data]
     highlights:
@@ -130,7 +127,6 @@ experience:
     company:
       en: SCGÁS
       pt-BR: SCGÁS
-    short_company: SCGÁS
     url: https://www.scgas.com.br/
     tracks: [civil, data]
     highlights:
@@ -186,9 +182,6 @@ experience:
       en: Game Data Analyst & Strategist
       pt-BR: Analista de Dados e Estrategista de Jogos
     company:
-      en: Freelance
-      pt-BR: Autônomo
-    short_company:
       en: Freelance
       pt-BR: Autônomo
     tracks: []

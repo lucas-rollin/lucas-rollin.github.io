@@ -353,8 +353,6 @@ def validate_portfolio(portfolio: Any, indexes: dict[str, dict[str, Any]], error
         else:
             if not canon.get("url"):
                 errors.append(f"portfolio.yaml experience[{eid}]: career.yaml entry missing 'url'")
-            if "title" not in item and not canon.get("short_company"):
-                errors.append(f"portfolio.yaml experience[{eid}]: missing 'title' and career.yaml lacks 'short_company'")
         if "title" in item:
             check_localized(item["title"], f"portfolio.yaml experience[{eid}].title", errors, strict_bilingual=False)
         check_localized(item.get("description"), f"portfolio.yaml experience[{eid}].description", errors)

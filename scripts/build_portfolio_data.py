@@ -146,12 +146,16 @@ def build_home(career: dict[str, Any], portfolio: dict[str, Any], lang: str) -> 
     experiences = []
     for entry in portfolio["experience"]:
         canon = exp_by_id[entry["id"]]
-        default_title = f"{resolve(canon['role'], lang)} · {resolve(canon['short_company'], lang)}"
+        if "title" in entry:
+            title = resolve(entry["title"], lang)
+        else:
+            company_label = resolve(canon.get("short_company", canon["company"]), lang)
+            title = f"{resolve(canon['role'], lang)} · {company_label}"
         experiences.append(
             {
                 "url": canon["url"],
                 "date": format_date_range(canon["dates"], lang),
-                "title": resolve(entry["title"], lang) if "title" in entry else default_title,
+                "title": title,
                 "description": resolve(entry["description"], lang),
                 "tags": resolve(entry["tags"], lang),
             }
