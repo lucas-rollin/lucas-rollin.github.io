@@ -222,8 +222,17 @@
     let ov = entry.overrides
     let role-label = ov.at("role", default: job.role)
     let role-max = ov.at("max_bullets", default: global-max-bullets)
+    let is-compact = ov.at("compact", default: false)
+    let note = ov.at("note", default: none)
+    let explicit-empty-bullets = "bullets" in ov and ov.bullets.len() == 0
 
-    let shown-bullets = if "bullets" in ov {
+    let shown-bullets = if is-compact or explicit-empty-bullets {
+      if note != none {
+        ((text: note),)
+      } else {
+        ()
+      }
+    } else if "bullets" in ov {
       ov.bullets.map(bid => find-by-id(job.highlights, bid, "bullet in " + job.id))
     } else {
       let exc-bullets = ov.at("exclude_bullets", default: ())
@@ -237,15 +246,19 @@
       }
     }
 
+    let role-header = [
+      *#t(role-label)* | #t(job.company) #h(1fr) #text(fill: rgb("#475569"))[_#format-period(job.dates)_]
+    ]
+
     if shown-bullets.len() > 0 {
       block(above: 0pt, below: 12pt, breakable: false)[
-        #block(above: 0pt, below: 6pt)[
-          *#t(role-label)* | #t(job.company) #h(1fr) #text(fill: rgb("#475569"))[_#format-period(job.dates)_]
-        ]
+        #block(above: 0pt, below: 6pt)[#role-header]
         #for bullet in shown-bullets [
           - #t(bullet.text)
         ]
       ]
+    } else if is-compact or explicit-empty-bullets {
+      block(above: 0pt, below: 6pt, breakable: false)[#role-header]
     }
   }
 }

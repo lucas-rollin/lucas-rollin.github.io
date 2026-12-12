@@ -31,13 +31,22 @@ def resolve(val: Any, lang: str) -> Any:
     return val
 
 
+def format_dates(dates: list[Any], lang: str) -> str:
+    """Format [start, end] career dates for compact prompt display."""
+    present = "Present" if lang == "en" else "Atual"
+    start = present if str(dates[0]) == "present" else str(dates[0])
+    end = present if str(dates[1]) == "present" else str(dates[1])
+    return f"{start}..{end}"
+
+
 def format_career_pool(career: dict[str, Any], lang: str) -> str:
     """Render a compact, single-language catalog of valid IDs and text from data/career.yaml."""
     lines: list[str] = ["EXPERIENCE:"]
     for exp in career["experience"]:
         role = resolve(exp["role"], lang)
         company = resolve(exp.get("short_company", exp["company"]), lang)
-        lines.append(f"- {exp['id']} ({role} @ {company})")
+        dates = format_dates(exp["dates"], lang)
+        lines.append(f"- {exp['id']} ({role} @ {company}, {dates})")
         for bullet in exp["highlights"]:
             lines.append(f"    * {bullet['id']}: {resolve(bullet['text'], lang)}")
 
@@ -72,12 +81,13 @@ Rules:
 1. Only use existing IDs from the Career Pool below. Never invent IDs, roles, employers, or metrics.
 2. Target language: `{lang}` (`langs: [{lang}]`, provide `summary.{lang}` only; ~45-55 words).
 3. Fit strictly on 1 page:
-   - `experience.select`: 2-4 jobs, ~6-8 bullets total across all jobs.
+   - `experience.select`: 2-4 primary jobs (~6-8 bullets total across all jobs). To avoid timeline gaps when older or less-relevant jobs sit in the pool, include them in chronological order with `compact: true` (1-line header + dates, no bullets) instead of omitting them.
    - `projects.select`: 2-3 projects max.
    - `education.select`: 3 items (typically `[uninter-ads, ufsc-civil, harvard-cs50]`).
    - `skills.select`: 3-4 skill categories.
 4. Optional per-item overrides are allowed ONLY to align phrasing/keywords truthfully with the job spec:
    - `experience.select[].role` (`{lang}` string)
+   - `experience.select[].note` (`{lang}` string; optional 1-line context allowed only when `compact: true`)
    - `projects.select[].description` (`{lang}` string)
    - `skills.select[].items` (`{lang}` string; reorder or emphasize existing truthful skills)
 
@@ -93,6 +103,10 @@ experience:
       bullets: [aresc-regsys, aresc-inspection-auto]
     - id: freelance-dev
       bullets: [freelance-webapp, freelance-sql]
+    - id: scgas
+      compact: true
+    - id: dcampos
+      compact: true
 projects:
   select:
     - django-htmx-nav

@@ -302,6 +302,27 @@ def validate_profile(
                     for bid in spec.get(bkey, []):
                         if bid not in bullet_ids:
                             errors.append(f"{rel}.experience.select[{eid}].{bkey}: unknown bullet id '{bid}'")
+                compact = spec.get("compact")
+                if compact is not None and not isinstance(compact, bool):
+                    errors.append(f"{rel}.experience.select[{eid}].compact: must be a boolean")
+                is_compact = compact is True or ("bullets" in spec and spec["bullets"] == [])
+                if compact is True and any(k in spec for k in ("bullets", "exclude_bullets", "max_bullets")):
+                    errors.append(
+                        f"{rel}.experience.select[{eid}]: 'compact: true' cannot be combined with "
+                        "bullets, exclude_bullets, or max_bullets"
+                    )
+                if "note" in spec:
+                    if not is_compact:
+                        errors.append(
+                            f"{rel}.experience.select[{eid}].note: only supported with 'compact: true' or 'bullets: []'"
+                        )
+                    check_localized(spec["note"], f"{rel}.experience.select[{eid}].note", errors, strict_bilingual=False)
+                    if isinstance(spec["note"], dict):
+                        for lang in langs:
+                            if lang not in spec["note"]:
+                                errors.append(
+                                    f"{rel}.experience.select[{eid}].note.{lang}: missing translation required by langs={langs}"
+                                )
 
 
 def validate_portfolio(portfolio: Any, indexes: dict[str, dict[str, Any]], errors: list[str]) -> None:
