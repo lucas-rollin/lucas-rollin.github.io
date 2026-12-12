@@ -86,16 +86,23 @@ experience:
         text:
           en: Built public and internal gas-sector regulatory dashboards in Power BI and Google Sheets.
           pt-BR: Criei dashboards públicos e internos do setor de gás em Power BI e Google Sheets.
+      - id: aresc-regulatory-docs
+        tracks: [civil]
+        text:
+          en: Drafted technical notes, draft resolutions, internal standards, and technical presentations supporting public utility regulation.
+          pt-BR: Elaborei notas técnicas, minutas de resoluções, normas internas e apresentações técnicas de apoio à regulação de serviços públicos.
 
   - id: freelance-dev
     dates: [2024-11, 2026-02]
     role:
-      en: Full-Stack Developer & Cost Estimator (Freelancer)
-      pt-BR: Desenvolvedor Full-Stack e Orçamentista (Freelancer)
+      en: Full-Stack & BI Developer
+      pt-BR: Desenvolvedor Full-Stack e BI
     company:
-      en: Self-employed
+      en: Freelance
       pt-BR: Autônomo
-    short_company: Freelance
+    short_company:
+      en: Freelance
+      pt-BR: Autônomo
     url: https://lucas-rollin.github.io/
     tracks: [swe, civil, data]
     highlights:
@@ -176,12 +183,14 @@ experience:
   - id: freelance-gaming
     dates: [2021-11, 2022-03]
     role:
-      en: Game Data Analyst & Strategist (Freelancer)
-      pt-BR: Analista de Dados e Estrategista de Jogos (Freelancer)
+      en: Game Data Analyst & Strategist
+      pt-BR: Analista de Dados e Estrategista de Jogos
     company:
-      en: Self-employed
+      en: Freelance
       pt-BR: Autônomo
-    short_company: Freelance
+    short_company:
+      en: Freelance
+      pt-BR: Autônomo
     tracks: []
     highlights:
       - id: ik-theorycraft
@@ -243,7 +252,7 @@ projects:
         url: https://github.com/lucas-rollin/costplan-core
     description:
       en: Gas-network tender budgeting app evolved from Costplan Core with parametric compositions, supplier tax matrices, BDI, ABC curve analytics, and PDF/XLSX export.
-      pt-BR: Orçamentação de redes de gás para licitações evoluído do Costplan Core with composições paramétricas, cotações/impostos, BDI, curva ABC e exportação PDF/XLSX.
+      pt-BR: Orçamentação de redes de gás para licitações evoluído do Costplan Core com composições paramétricas, cotações/impostos, BDI, curva ABC e exportação PDF/XLSX.
 
   - id: gas-tariff-dashboard
     year: 2025
@@ -491,8 +500,8 @@ skills:
       en: Backend & Automation
       pt-BR: Backend e Automação
     items:
-      en: Python (Django/FastAPI), Node.js, SQL, Google Apps Script, Git, GitHub Actions
-      pt-BR: Python (Django/FastAPI), Node.js, SQL, Google Apps Script, Git, GitHub Actions
+      en: Python (Django/FastAPI), SQL (PostgreSQL), Apps Script, Docker, Git, GitHub Actions (CI/CD)
+      pt-BR: Python (Django/FastAPI), SQL (PostgreSQL), Apps Script, Docker, Git, GitHub Actions (CI/CD)
 
   - id: data-bi
     tracks: [swe, civil, data]
