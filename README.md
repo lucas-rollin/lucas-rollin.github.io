@@ -9,9 +9,9 @@ The personal portfolio, resume website, and Typst CV pipeline of **Lucas Rollin 
   - `data/portfolio.yaml`: Portfolio-only presentation metadata (about paragraphs, image galleries, institution logos, archive ordering) keyed by the same canonical IDs.
   - `scripts/validate.py` and `scripts/build_portfolio_data.py` validate schemas/assets/IDs and compile `data/generated/*.json` (gitignored) consumed by Zola templates via `load_data()` (see [scripts/README.md](scripts/README.md)).
 - **Curriculum Vitae (`cv/`):**
-  - Built with [Typst](https://typst.app/) (`0.15.1`), pinned `LiberationSans` fonts, and role profiles under `cv/data/profiles/` (`general`, `swe`, `civil`, `data`); see [cv/README.md](cv/README.md) for authoring and compilation commands.
-  - Public PDFs (`static/pdf/resume.pdf` and `static/pdf/curriculo.pdf`) are generated automatically from `cv/data/profiles/general.yaml` during build/deploy and are gitignored.
-  - Tailored application profiles under `cv/data/profiles/applications/*.yaml` are gitignored so job applications stay local/private.
+  - Built with [Typst](https://typst.app/) (`0.15.1`), pinned `LiberationSans` fonts, and role profiles under `data/profiles/` (`general`, `swe`, `civil`, `data`); see [cv/README.md](cv/README.md) for authoring and compilation commands.
+  - Public PDFs (`static/pdf/resume.pdf` and `static/pdf/curriculo.pdf`) are generated automatically from `data/profiles/general.yaml` during build/deploy and are gitignored.
+  - Tailored application profiles under `data/profiles/applications/*.yaml` are gitignored so job applications stay local/private.
 - **Static Site (`content/`, `templates/`, `static/`):**
   - [Zola](https://www.getzola.org/) (`>= 0.23.6`) with Tera v2 templates, [Tailwind CSS v4](https://tailwindcss.com/) + [DaisyUI v5](https://daisyui.com/), and [Alpine.js v3](https://alpinejs.dev/) bundled via [esbuild](https://esbuild.github.io/).
 
@@ -24,10 +24,11 @@ The personal portfolio, resume website, and Typst CV pipeline of **Lucas Rollin 
 │   └── deploy.yml                # Automated GitHub Pages build & deploy (on portfolio/general changes)
 ├── .vscode/                      # Tinymist font/root config & YAML schema bindings
 ├── content/                      # Zola routes & long-form Markdown articles
-├── cv/                           # Typst CV template, fonts & role profiles (see cv/README.md)
+├── cv/                           # Typst CV template, fonts & schemas (see cv/README.md)
 ├── data/
 │   ├── career.yaml               # Canonical bilingual career pool
 │   ├── portfolio.yaml            # Portfolio media, layout & archive config
+│   ├── profiles/                 # Role CV profiles & local applications/
 │   └── generated/                # Build-time JSON datasets for Zola (gitignored)
 ├── schemas/                      # JSON schemas for career.yaml & portfolio.yaml
 ├── scripts/                      # Python build, validation, CV & dev tools (see scripts/README.md)

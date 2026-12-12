@@ -4,7 +4,7 @@ Python utilities for validating canonical career data, building Zola JSON datase
 
 | Script | Purpose | Usage |
 | :--- | :--- | :--- |
-| `validate.py` | Validates bilingual parity, schemas, static asset paths, and ID cross-references across `data/career.yaml`, `data/portfolio.yaml`, and all CV profiles under `cv/data/profiles/` (including `applications/`). | `uv run python scripts/validate.py` |
+| `validate.py` | Validates bilingual parity, schemas, static asset paths, and ID cross-references across `data/career.yaml`, `data/portfolio.yaml`, and all CV profiles under `data/profiles/` (including `applications/`). | `uv run python scripts/validate.py` |
 | `build_portfolio_data.py` | Compiles `data/career.yaml` and `data/portfolio.yaml` into `data/generated/{home,projects,certificates}.{en,pt}.json` for Zola's `load_data()`. Pass `--watch` to poll both YAML files and rewrite changed JSON outputs. | `uv run python scripts/build_portfolio_data.py [--watch]` |
 | `dev.py` | Unified dev server: builds initial JSON datasets and public PDFs, then runs Tailwind (`--watch`), esbuild (`--watch`), `build_portfolio_data.py --watch`, and `zola serve --extra-watch-path data/generated` with clean process-group teardown. Extra args are forwarded to `zola serve`. | `uv run python scripts/dev.py [--open]` |
 | `cv.py` | Typst CV CLI (`typst 0.15.1`). See [cv/README.md](../cv/README.md) for subcommands and workflows. | `uv run python scripts/cv.py <subcommand>` |

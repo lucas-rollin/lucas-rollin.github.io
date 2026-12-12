@@ -13,7 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CAREER_PATH = ROOT / "data" / "career.yaml"
 PORTFOLIO_PATH = ROOT / "data" / "portfolio.yaml"
-PROFILES_DIR = ROOT / "cv" / "data" / "profiles"
+PROFILES_DIR = ROOT / "data" / "profiles"
 STATIC_DIR = ROOT / "static"
 
 SUPPORTED_LANGS = ("en", "pt-BR")
@@ -414,7 +414,7 @@ def main() -> int:
 
     profile_files = sorted(PROFILES_DIR.glob("*.yaml")) + sorted((PROFILES_DIR / "applications").glob("*.yaml"))
     if not profile_files:
-        errors.append("No profile YAML files found under cv/data/profiles/")
+        errors.append("No profile YAML files found under data/profiles/")
 
     for pfile in profile_files:
         validate_profile(pfile, indexes, all_tracks, errors)

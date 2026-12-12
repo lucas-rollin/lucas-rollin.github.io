@@ -1,12 +1,12 @@
 // --- CLI / Tinymist Inputs ---
 #let lang = sys.inputs.at("lang", default: "en") // "en" | "pt-BR"
-#let track = sys.inputs.at("track", default: "general") // "none" | profile stem in /cv/data/profiles/
+#let track = sys.inputs.at("track", default: "general") // "none" | profile stem in /data/profiles/
 #let strict = sys.inputs.at("strict", default: "false") == "true"
 
 // --- Data & Profile Loading ---
 #let data = yaml("/data/career.yaml")
 #let profile = if track != "none" {
-  yaml("/cv/data/profiles/" + track + ".yaml")
+  yaml("/data/profiles/" + track + ".yaml")
 } else {
   (:)
 }

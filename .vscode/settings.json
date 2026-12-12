@@ -8,8 +8,8 @@
     "./schemas/career.schema.json": "data/career.yaml",
     "./schemas/portfolio.schema.json": "data/portfolio.yaml",
     "./cv/schemas/profile.schema.json": [
-      "cv/data/profiles/*.yaml",
-      "cv/data/profiles/applications/*.yaml"
+      "data/profiles/*.yaml",
+      "data/profiles/applications/*.yaml"
     ]
   }
 }
