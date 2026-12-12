@@ -4,7 +4,7 @@ Single-column, strictly one-page curriculum vitae built with [Typst](https://typ
 
 ## Structure
 
-- `data/profiles/`: Reusable role tracks (`general.yaml`, `swe.yaml`, `civil.yaml`, `data.yaml`) and gitignored local `applications/` profiles.
+- `../data/profiles/`: Reusable role tracks (`general.yaml`, `swe.yaml`, `civil.yaml`, `data.yaml`) and gitignored local `applications/` profiles.
 - `fonts/`: Pinned `LiberationSans-*.ttf` fonts.
 - `schemas/profile.schema.json`: JSON schema for profile YAML files.
 - `src/cv.typ`: Single-column Typst layout with 1-page overflow check.
@@ -17,7 +17,7 @@ Run from the repository root (`uv run python scripts/cv.py ...`):
 ```bash
 uv run python scripts/cv.py validate              # Validate career.yaml, portfolio.yaml, and all profiles
 uv run python scripts/cv.py prompt --lang en      # Print web-LLM prompt for tailoring (also --paper, --spec, --copy)
-uv run python scripts/cv.py apply acme en         # Compile cv/data/profiles/applications/acme.yaml
+uv run python scripts/cv.py apply acme en         # Compile data/profiles/applications/acme.yaml
 uv run python scripts/cv.py build                 # Compile all role/general tracks into cv/dist/ (also --applications, --full, --lang)
 uv run python scripts/cv.py public                # Compile static/pdf/{resume,curriculo}.pdf
 uv run python scripts/cv.py text-check            # Build all variants and verify text and accents

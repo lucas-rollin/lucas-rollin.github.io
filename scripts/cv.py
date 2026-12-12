@@ -17,7 +17,7 @@ import validate
 
 ROOT = Path(__file__).resolve().parent.parent
 CV_DIR = ROOT / "cv"
-PROFILES_DIR = CV_DIR / "data" / "profiles"
+PROFILES_DIR = ROOT / "data" / "profiles"
 APPLICATIONS_DIR = PROFILES_DIR / "applications"
 DIST_DIR = CV_DIR / "dist"
 STATIC_PDF_DIR = ROOT / "static" / "pdf"
@@ -224,18 +224,18 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("validate", help="Validate career.yaml, portfolio.yaml, and all profiles").set_defaults(func=cmd_validate)
     p_build = sub.add_parser("build", help="Compile CV PDFs into cv/dist/")
     build_mode = p_build.add_mutually_exclusive_group()
-    build_mode.add_argument("--applications", action="store_true", help="Compile all profiles in cv/data/profiles/applications/")
+    build_mode.add_argument("--applications", action="store_true", help="Compile all profiles in data/profiles/applications/")
     build_mode.add_argument("--full", action="store_true", help="Compile unfiltered full-history CV PDFs (no 1-page limit)")
     p_build.add_argument("--lang", choices=SUPPORTED_LANGS, default=None, help="Compile only the specified language")
     p_build.set_defaults(func=cmd_build)
 
     p_apply = sub.add_parser("apply", help="Compile a single application profile")
-    p_apply.add_argument("name", help="Profile stem under cv/data/profiles/applications/")
+    p_apply.add_argument("name", help="Profile stem under data/profiles/applications/")
     p_apply.add_argument("lang", nargs="?", default="en", choices=SUPPORTED_LANGS, help="Target language")
     p_apply.set_defaults(func=cmd_apply)
 
     p_watch = sub.add_parser("watch", help="Live-watch a profile with overflow warning banner")
-    p_watch.add_argument("track", nargs="?", default="general", help="Profile path stem under cv/data/profiles/")
+    p_watch.add_argument("track", nargs="?", default="general", help="Profile path stem under data/profiles/")
     p_watch.add_argument("lang", nargs="?", default="en", choices=SUPPORTED_LANGS, help="Target language")
     p_watch.set_defaults(func=cmd_watch)
 

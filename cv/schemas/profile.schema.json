@@ -105,6 +105,8 @@
                 "properties": {
                   "id": { "type": "string", "minLength": 1 },
                   "role": { "$ref": "#/$defs/localized" },
+                  "compact": { "type": "boolean" },
+                  "note": { "$ref": "#/$defs/localized" },
                   "max_bullets": { "type": "integer", "minimum": 1 },
                   "bullets": { "$ref": "#/$defs/idList" },
                   "exclude_bullets": { "$ref": "#/$defs/idList" }

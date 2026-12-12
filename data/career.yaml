@@ -86,16 +86,20 @@ experience:
         text:
           en: Built public and internal gas-sector regulatory dashboards in Power BI and Google Sheets.
           pt-BR: Criei dashboards públicos e internos do setor de gás em Power BI e Google Sheets.
+      - id: aresc-regulatory-docs
+        tracks: [civil]
+        text:
+          en: Drafted technical notes, draft resolutions, internal standards, and technical presentations supporting public utility regulation.
+          pt-BR: Elaborei notas técnicas, minutas de resoluções, normas internas e apresentações técnicas de apoio à regulação de serviços públicos.
 
   - id: freelance-dev
     dates: [2024-11, 2026-02]
     role:
-      en: Full-Stack Developer & Cost Estimator (Freelancer)
-      pt-BR: Desenvolvedor Full-Stack e Orçamentista (Freelancer)
+      en: Full-Stack & BI Developer
+      pt-BR: Desenvolvedor Full-Stack e BI
     company:
-      en: Self-employed
+      en: Freelance
       pt-BR: Autônomo
-    short_company: Freelance
     url: https://lucas-rollin.github.io/
     tracks: [swe, civil, data]
     highlights:
@@ -123,7 +127,6 @@ experience:
     company:
       en: SCGÁS
       pt-BR: SCGÁS
-    short_company: SCGÁS
     url: https://www.scgas.com.br/
     tracks: [civil, data]
     highlights:
@@ -155,31 +158,32 @@ experience:
     url: https://www.dacampos.com.br/
     tracks: [civil]
     highlights:
+      # Civil Engineering Intern (2022-04 – 2023-05): dcampos-obras, dcampos-qualidade
       - id: dcampos-obras
         tracks: [civil]
         text:
-          en: Tracked schedule, quality, and quantities on 4 vertical projects (~12,000 m²).
-          pt-BR: Acompanhei prazo, qualidade e quantitativos de 4 obras verticais (~12.000 m²).
-      - id: dcampos-planejamento
-        tracks: [civil]
-        text:
-          en: Built MS Project schedules and Sienge ERP quantity controls.
-          pt-BR: Elaborei cronogramas no MS Project e controles de quantitativos no Sienge ERP.
+          en: Tracked quality, quantities, and Sienge ERP controls on 4 vertical projects (~12,000 m²).
+          pt-BR: Acompanhei qualidade, quantitativos e compras no Sienge ERP em 4 obras (~12.000 m²).
       - id: dcampos-qualidade
         tracks: [civil]
         text:
           en: Wrote service manuals and verification checklists (FVS) to standardize quality.
           pt-BR: Elaborei manuais de serviço e fichas de verificação (FVS) para padronizar a qualidade.
+      # Construction Planning Intern (2023-05 – 2023-07): dcampos-planejamento
+      - id: dcampos-planejamento
+        tracks: [civil]
+        text:
+          en: Built MS Project schedules using spreadsheet-based productivity and resource compositions.
+          pt-BR: Elaborei cronogramas no MS Project com base em planilhas de composição de produtividade e recursos.
 
   - id: freelance-gaming
     dates: [2021-11, 2022-03]
     role:
-      en: Game Data Analyst & Strategist (Freelancer)
-      pt-BR: Analista de Dados e Estrategista de Jogos (Freelancer)
+      en: Game Data Analyst & Strategist
+      pt-BR: Analista de Dados e Estrategista de Jogos
     company:
-      en: Self-employed
+      en: Freelance
       pt-BR: Autônomo
-    short_company: Freelance
     tracks: []
     highlights:
       - id: ik-theorycraft
@@ -241,7 +245,7 @@ projects:
         url: https://github.com/lucas-rollin/costplan-core
     description:
       en: Gas-network tender budgeting app evolved from Costplan Core with parametric compositions, supplier tax matrices, BDI, ABC curve analytics, and PDF/XLSX export.
-      pt-BR: Orçamentação de redes de gás para licitações evoluído do Costplan Core with composições paramétricas, cotações/impostos, BDI, curva ABC e exportação PDF/XLSX.
+      pt-BR: Orçamentação de redes de gás para licitações evoluído do Costplan Core com composições paramétricas, cotações/impostos, BDI, curva ABC e exportação PDF/XLSX.
 
   - id: gas-tariff-dashboard
     year: 2025
@@ -489,8 +493,8 @@ skills:
       en: Backend & Automation
       pt-BR: Backend e Automação
     items:
-      en: Python (Django/FastAPI), Node.js, SQL, Google Apps Script, Git, GitHub Actions
-      pt-BR: Python (Django/FastAPI), Node.js, SQL, Google Apps Script, Git, GitHub Actions
+      en: Python (Django/FastAPI), SQL (PostgreSQL), Apps Script, Docker, Git, GitHub Actions (CI/CD)
+      pt-BR: Python (Django/FastAPI), SQL (PostgreSQL), Apps Script, Docker, Git, GitHub Actions (CI/CD)
 
   - id: data-bi
     tracks: [swe, civil, data]

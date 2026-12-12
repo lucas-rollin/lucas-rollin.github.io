@@ -15,7 +15,7 @@ summary:
 experience:
   select:
     - id: aresc
-      bullets: [aresc-inspection-auto, aresc-bi]
+      bullets: [aresc-inspection-auto, aresc-bi, aresc-regulatory-docs]
     - id: scgas
       bullets: [scgas-bi, scgas-bpmn, scgas-gis]
     - id: dcampos

@@ -21,8 +21,8 @@ static/pdf/resume.pdf
 static/pdf/curriculo.pdf
 
 # Private Vacancy Profiles
-cv/data/profiles/applications/*.yaml
-!cv/data/profiles/applications/.gitkeep
+data/profiles/applications/*.yaml
+!data/profiles/applications/.gitkeep
 
 # Temporary, Editor & OS Files
 *.tmp

@@ -5,8 +5,8 @@ on:
     branches:
       - main
     paths:
-      - "data/**"
-      - "cv/data/profiles/general.yaml"
+      - "data/*.yaml"
+      - "data/profiles/general.yaml"
       - "cv/src/**"
       - "cv/fonts/**"
       - "content/**"

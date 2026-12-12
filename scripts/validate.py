@@ -13,7 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CAREER_PATH = ROOT / "data" / "career.yaml"
 PORTFOLIO_PATH = ROOT / "data" / "portfolio.yaml"
-PROFILES_DIR = ROOT / "cv" / "data" / "profiles"
+PROFILES_DIR = ROOT / "data" / "profiles"
 STATIC_DIR = ROOT / "static"
 
 SUPPORTED_LANGS = ("en", "pt-BR")
@@ -302,6 +302,27 @@ def validate_profile(
                     for bid in spec.get(bkey, []):
                         if bid not in bullet_ids:
                             errors.append(f"{rel}.experience.select[{eid}].{bkey}: unknown bullet id '{bid}'")
+                compact = spec.get("compact")
+                if compact is not None and not isinstance(compact, bool):
+                    errors.append(f"{rel}.experience.select[{eid}].compact: must be a boolean")
+                is_compact = compact is True or ("bullets" in spec and spec["bullets"] == [])
+                if compact is True and any(k in spec for k in ("bullets", "exclude_bullets", "max_bullets")):
+                    errors.append(
+                        f"{rel}.experience.select[{eid}]: 'compact: true' cannot be combined with "
+                        "bullets, exclude_bullets, or max_bullets"
+                    )
+                if "note" in spec:
+                    if not is_compact:
+                        errors.append(
+                            f"{rel}.experience.select[{eid}].note: only supported with 'compact: true' or 'bullets: []'"
+                        )
+                    check_localized(spec["note"], f"{rel}.experience.select[{eid}].note", errors, strict_bilingual=False)
+                    if isinstance(spec["note"], dict):
+                        for lang in langs:
+                            if lang not in spec["note"]:
+                                errors.append(
+                                    f"{rel}.experience.select[{eid}].note.{lang}: missing translation required by langs={langs}"
+                                )
 
 
 def validate_portfolio(portfolio: Any, indexes: dict[str, dict[str, Any]], errors: list[str]) -> None:
@@ -332,8 +353,6 @@ def validate_portfolio(portfolio: Any, indexes: dict[str, dict[str, Any]], error
         else:
             if not canon.get("url"):
                 errors.append(f"portfolio.yaml experience[{eid}]: career.yaml entry missing 'url'")
-            if "title" not in item and not canon.get("short_company"):
-                errors.append(f"portfolio.yaml experience[{eid}]: missing 'title' and career.yaml lacks 'short_company'")
         if "title" in item:
             check_localized(item["title"], f"portfolio.yaml experience[{eid}].title", errors, strict_bilingual=False)
         check_localized(item.get("description"), f"portfolio.yaml experience[{eid}].description", errors)
@@ -395,7 +414,7 @@ def main() -> int:
 
     profile_files = sorted(PROFILES_DIR.glob("*.yaml")) + sorted((PROFILES_DIR / "applications").glob("*.yaml"))
     if not profile_files:
-        errors.append("No profile YAML files found under cv/data/profiles/")
+        errors.append("No profile YAML files found under data/profiles/")
 
     for pfile in profile_files:
         validate_profile(pfile, indexes, all_tracks, errors)
