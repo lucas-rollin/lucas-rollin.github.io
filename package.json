@@ -12,7 +12,7 @@
     "check": "uv run python scripts/cv.py text-check && npx biome check . && uv run djlint --lint --check . && uv run mdformat --check content/ && npm run build"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "daisyui": "^5.8.3",
